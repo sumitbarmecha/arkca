@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
   agentRules: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   // Static export is only needed for GitHub Pages; `next dev` is unaffected.
   ...(process.env.GITHUB_PAGES === "true"
     ? { output: "export" as const, basePath, images: { unoptimized: true } }
