@@ -50,8 +50,29 @@ function isDesktop() {
   return window.matchMedia(DESKTOP_NAV).matches;
 }
 
+/**
+ * Desktop nav links fill the full header height so the hover zone has no dead gaps, and a single
+ * underline (NavIndicator) glides between items. Mobile keeps a simple tinted row.
+ */
 const navLinkClass =
-  "inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2 text-[13px] font-medium text-brand transition-colors duration-200 hover:bg-[#eff1f5]";
+  "relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2 text-[13px] font-medium text-ink-3 no-underline transition-colors duration-200 hover:text-brand max-[1439px]:hover:bg-soft-2 min-[1440px]:h-[4.5rem] min-[1440px]:rounded-none min-[1440px]:px-2.5";
+
+const navItemClass =
+  "group/item relative shrink-0 min-[1440px]:flex min-[1440px]:h-[4.5rem] min-[1440px]:items-center";
+
+/** One shared element: it slides to whichever item is hovered, open, or current. */
+function NavIndicator({ reduce }: { reduce: boolean | null }) {
+  return (
+    <motion.span
+      layoutId="nav-indicator"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-2.5 bottom-0 hidden h-[2px] rounded-full bg-brand min-[1440px]:block"
+      transition={
+        reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 42, mass: 0.7 }
+      }
+    />
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -64,6 +85,10 @@ export function SiteHeader() {
   const [menuPath, setMenuPath] = useState(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+
+  const currentId = primaryNav.find((item) => isCurrentPath(pathname, item.href))?.id ?? null;
+  const indicatorId = hovered ?? openMenu ?? currentId;
 
   if (pathname !== menuPath) {
     setMenuPath(pathname);
@@ -156,7 +181,7 @@ export function SiteHeader() {
 
   return (
     <motion.header
-      className="site-header sticky top-0 z-40 border-b border-[#e5e8ee] bg-white min-[1440px]:bg-white/95 min-[1440px]:backdrop-blur-md"
+      className="site-header sticky top-0 z-40 border-b border-line bg-white min-[1440px]:bg-white/95 min-[1440px]:backdrop-blur-md"
       ref={headerRef}
       initial={live ? { opacity: 0, y: -8 } : false}
       animate={{ opacity: 1, y: 0 }}
@@ -211,15 +236,23 @@ export function SiteHeader() {
 
               if (!hasMenu) {
                 return (
-                  <li key={item.id} className="shrink-0">
+                  <li
+                    key={item.id}
+                    className={navItemClass}
+                    onMouseEnter={() => setHovered(item.id)}
+                    onMouseLeave={() => setHovered(null)}
+                  >
                     <Link
                       href={item.href}
-                      className={cn(navLinkClass, current && "bg-[#eff1f5]")}
+                      className={cn(navLinkClass, current && "text-brand max-[1439px]:bg-soft-2")}
                       aria-current={current ? "page" : undefined}
                       onClick={closeMenus}
+                      onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(item.id)}
+                      onBlur={() => setHovered(null)}
                     >
                       {item.label}
                     </Link>
+                    {indicatorId === item.id ? <NavIndicator reduce={reduce} /> : null}
                   </li>
                 );
               }
@@ -227,14 +260,23 @@ export function SiteHeader() {
               return (
                 <li
                   key={item.id}
-                  className={cn("nav-item has-menu shrink-0", expanded && "is-open")}
-                  onMouseEnter={() => openDesktopMenu(item.id)}
-                  onMouseLeave={scheduleDesktopClose}
+                  className={cn("nav-item has-menu", navItemClass, expanded && "is-open")}
+                  onMouseEnter={() => {
+                    setHovered(item.id);
+                    openDesktopMenu(item.id);
+                  }}
+                  onMouseLeave={() => {
+                    setHovered(null);
+                    scheduleDesktopClose();
+                  }}
                 >
                   <div className="flex items-center justify-between gap-0.5 min-[1440px]:justify-start">
                     <Link
                       href={item.href}
-                      className={cn(navLinkClass, (current || expanded) && "bg-[#eff1f5]")}
+                      className={cn(
+                        navLinkClass,
+                        (current || expanded) && "text-brand max-[1439px]:bg-soft-2",
+                      )}
                       aria-current={current ? "page" : undefined}
                       onClick={closeMenus}
                     >
@@ -243,8 +285,8 @@ export function SiteHeader() {
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex size-9 items-center justify-center rounded-lg text-[#555d6c] transition-colors hover:bg-[#eff1f5] min-[1440px]:-ml-1 min-[1440px]:size-7",
-                        expanded && "bg-[#eff1f5] text-brand",
+                        "inline-flex size-9 items-center justify-center rounded-lg text-ink-5 transition-colors hover:text-brand max-[1439px]:hover:bg-soft-2 min-[1440px]:-ml-1.5 min-[1440px]:size-7 min-[1440px]:rounded-none",
+                        expanded && "text-brand max-[1439px]:bg-soft-2",
                       )}
                       aria-expanded={expanded}
                       aria-controls={`${item.id}-menu`}
@@ -259,6 +301,7 @@ export function SiteHeader() {
                       <Chevron open={expanded} />
                     </button>
                   </div>
+                  {indicatorId === item.id ? <NavIndicator reduce={reduce} /> : null}
                   <div
                     id={`${item.id}-menu`}
                     className="submenu submenu--mobile min-[1440px]:hidden"

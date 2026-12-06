@@ -25,7 +25,7 @@ function BrandMark({ name, slug, hasLogo }: { name: string; slug?: string; hasLo
   }
 
   return (
-    <span className="whitespace-nowrap text-sm font-medium tracking-[-0.01em] text-[#7f899a]">
+    <span className="whitespace-nowrap text-sm font-medium tracking-[-0.01em] text-ink-5">
       {name}
     </span>
   );
@@ -46,7 +46,7 @@ export function TrustLogoCarousel() {
 
   return (
     <div className="w-full">
-      <p className="text-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#7f899a]">
+      <p className="text-center text-[11px] font-medium uppercase tracking-[0.14em] text-ink-5">
         Trusted by compliance and risk teams at
       </p>
       <Carousel

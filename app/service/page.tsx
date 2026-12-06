@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/service/" },
 };
 
-const tones = ["bg-[#e5ecf7]", "bg-[#efedf7]", "bg-[#e9f2f6]", "bg-[#faefe8]", "bg-[#fbf1dc]"];
+const tones = ["bg-mint-1", "bg-lav-1", "bg-sky-1", "bg-peach-1", "bg-amber-1"];
 
 export default function ServicesPage() {
   return (
@@ -25,8 +25,8 @@ export default function ServicesPage() {
           <Breadcrumb trail={[{ label: "Home", href: "/" }, { label: "Services" }]} />
 
           <Reveal className="mt-8 max-w-3xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#d7dce5] bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#47505e]">
-              <span className="size-1.5 rounded-full bg-accent shadow-[0_0_0_4px_rgba(242,184,75,0.25)]" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-line-2 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">
+              <span className="size-1.5 rounded-full bg-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand-accent)_25%,transparent)]" />
               Our services
             </p>
             <h1
@@ -35,7 +35,7 @@ export default function ServicesPage() {
             >
               Regulatory services for every compliance path
             </h1>
-            <p className="mt-6 text-base leading-7 text-[#2c323d] md:text-lg md:leading-8">
+            <p className="mt-6 text-base leading-7 text-ink-2 md:text-lg md:leading-8">
               From EPR registration to company setup and import filings, ARKCA handles the
               regulatory work end to end, so you can focus on running your business.
             </p>
@@ -48,10 +48,10 @@ export default function ServicesPage() {
                 <li key={hub.slug} className={hubs.length % 2 === 1 ? "md:last:col-span-2" : undefined}>
                   <Reveal delay={i * 0.04} className="h-full">
                     <article
-                      className={`group relative flex h-full flex-col rounded-[2rem] p-6 transition-shadow duration-300 hover:shadow-[0_26px_50px_-28px_rgba(17,40,75,0.5)] sm:p-8 ${tones[i % tones.length]}`}
+                      className={`group relative flex h-full flex-col rounded-[2rem] p-6 transition-shadow duration-300 hover:shadow-[0_26px_50px_-28px_color-mix(in_srgb,var(--color-primary)_50%,transparent)] sm:p-8 ${tones[i % tones.length]}`}
                     >
                       <div className="flex items-start justify-between gap-4">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#47505e]">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">
                           {hubLinkCount(hub)} services
                         </p>
                         <ArrowUpRight
@@ -67,7 +67,7 @@ export default function ServicesPage() {
                           {hub.h1}
                         </Link>
                       </h2>
-                      <p className="mt-3 line-clamp-3 text-[15px] leading-7 text-[#3a404a]">
+                      <p className="mt-3 line-clamp-3 text-[15px] leading-7 text-ink-2">
                         {hub.lead}
                       </p>
                       <ul className="mt-6 flex flex-wrap gap-2">
@@ -81,7 +81,7 @@ export default function ServicesPage() {
                           </li>
                         ))}
                         {links.length > 5 ? (
-                          <li className="inline-flex items-center rounded-lg px-2 py-2 text-[13px] font-medium text-[#47505e]">
+                          <li className="inline-flex items-center rounded-lg px-2 py-2 text-[13px] font-medium text-ink-3">
                             +{links.length - 5} more
                           </li>
                         ) : null}

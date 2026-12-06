@@ -20,10 +20,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 /* Each menu borrows the colour of its card in the home Services section. */
 const tones = {
-  mint: { soft: "bg-[#e5ecf7]", tile: "bg-[#c4d5f3]", icon: "text-[#2f7a45]", dot: "bg-[#2f7a45]" },
-  lavender: { soft: "bg-[#efedf7]", tile: "bg-[#dcd3f4]", icon: "text-[#5b44b5]", dot: "bg-[#5b44b5]" },
-  sky: { soft: "bg-[#e9f2f6]", tile: "bg-[#c4e1ec]", icon: "text-[#25728a]", dot: "bg-[#25728a]" },
-  peach: { soft: "bg-[#faefe8]", tile: "bg-[#f7d9c4]", icon: "text-[#c25a2a]", dot: "bg-[#c25a2a]" },
+  mint: { soft: "bg-mint-1", tile: "bg-mint-2", icon: "text-mint-ink", dot: "bg-mint-ink" },
+  lavender: { soft: "bg-lav-1", tile: "bg-lav-2", icon: "text-lav-ink", dot: "bg-lav-ink" },
+  sky: { soft: "bg-sky-1", tile: "bg-sky-2", icon: "text-sky-ink", dot: "bg-sky-ink" },
+  peach: { soft: "bg-peach-1", tile: "bg-peach-2", icon: "text-peach-ink", dot: "bg-peach-ink" },
 } as const;
 
 type Tone = (typeof tones)[keyof typeof tones];
@@ -53,7 +53,7 @@ export function MegaMenu({ item, onNavigate, variant = "desktop" }: MegaMenuProp
 
   return (
     <motion.div
-      className="overflow-hidden rounded-[1.25rem] border border-[#dde0e4] bg-white shadow-[0_28px_70px_-20px_rgba(7,13,23,0.28),0_8px_20px_-8px_rgba(7,13,23,0.08)]"
+      className="overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-[0_28px_70px_-20px_rgba(7,13,23,0.28),0_8px_20px_-8px_rgba(7,13,23,0.08)]"
       initial={reduce ? false : { opacity: 0, y: 10, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: reduce ? 0 : 0.22, ease }}
@@ -72,7 +72,7 @@ export function MegaMenu({ item, onNavigate, variant = "desktop" }: MegaMenuProp
       </div>
 
       {/* Footer bar */}
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#e2e4e9] bg-[#f3f5f8] px-7 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line bg-soft px-7 py-3.5">
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           {item.explore?.map((link) => (
             <FooterLink key={link.href} href={link.href} onNavigate={onNavigate}>
@@ -111,7 +111,7 @@ function FooterLink({
       onClick={onNavigate}
       className={cn(
         "group inline-flex items-center gap-1.5 text-sm font-semibold no-underline transition-colors hover:text-brand-deep",
-        muted ? "text-[#4a515e]" : "text-brand",
+        muted ? "text-ink-3" : "text-brand",
       )}
     >
       {children}
@@ -147,7 +147,7 @@ function Eyebrow({ children, className }: { children: ReactNode; className?: str
   return (
     <p
       className={cn(
-        "text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6f7a8e]",
+        "text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-5",
         className,
       )}
     >
@@ -196,7 +196,7 @@ function MenuRow({
           <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" />
         </span>
         {text ? (
-          <span className="mt-0.5 block text-[13px] leading-[1.15rem] text-[#555d6c]">{text}</span>
+          <span className="mt-0.5 block text-[13px] leading-[1.15rem] text-ink-4">{text}</span>
         ) : null}
       </span>
     </Link>
@@ -264,11 +264,11 @@ function EprLayout({ item, onNavigate, reduce }: LayoutProps) {
               className={cn("min-w-0 rounded-2xl p-2.5", tone.soft)}
             >
               <div className="flex items-center justify-between gap-2 px-2.5 pb-1.5 pt-1.5">
-                <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#3a404a]">
+                <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-2">
                   <span className={cn("size-1.5 rounded-full", tone.dot)} />
                   {group.title}
                 </h2>
-                <span className="rounded-full bg-white/70 px-2 py-0.5 text-[11px] font-semibold text-[#3a404a]">
+                <span className="rounded-full bg-white/70 px-2 py-0.5 text-[11px] font-semibold text-ink-2">
                   {group.links.length}
                 </span>
               </div>
@@ -305,7 +305,7 @@ function LicencesLayout({ item, onNavigate, reduce }: LayoutProps) {
         role="tablist"
         aria-label="Licence families"
         aria-orientation="vertical"
-        className="flex flex-col gap-1.5 border-r border-[#e2e4e9] bg-[#f3f5f8] p-3.5"
+        className="flex flex-col gap-1.5 border-r border-line bg-soft p-3.5"
       >
         <Eyebrow className="px-2.5 pb-1.5 pt-2">Browse by type</Eyebrow>
         {groups.map((group, i) => {
@@ -325,7 +325,7 @@ function LicencesLayout({ item, onNavigate, reduce }: LayoutProps) {
               className={cn(
                 "group flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all duration-200",
                 selected
-                  ? "border-[#e1d9f5] bg-white shadow-[0_10px_24px_-14px_rgba(60,40,140,0.35)]"
+                  ? "border-lav-2 bg-white shadow-[0_10px_24px_-14px_color-mix(in_srgb,var(--c-lav-ink)_35%,transparent)]"
                   : "border-transparent hover:bg-white/70",
               )}
             >
@@ -341,7 +341,7 @@ function LicencesLayout({ item, onNavigate, reduce }: LayoutProps) {
                 <span className="block text-sm font-semibold leading-5 text-brand">
                   {group.title}
                 </span>
-                <span className="block text-xs text-[#606a7b]">{group.links.length} services</span>
+                <span className="block text-xs text-ink-4">{group.links.length} services</span>
               </span>
               <ChevronRight
                 className={cn(
@@ -372,14 +372,14 @@ function LicencesLayout({ item, onNavigate, reduce }: LayoutProps) {
                 {current.title}
               </h2>
               {groupBlurbs[current.title] ? (
-                <p className="mt-0.5 text-[13px] text-[#606a7b]">{groupBlurbs[current.title]}</p>
+                <p className="mt-0.5 text-[13px] text-ink-4">{groupBlurbs[current.title]}</p>
               ) : null}
             </div>
           </div>
           <ul className="grid grid-cols-2 gap-x-2 gap-y-0.5">
             {current.links.map((link) => (
               <li key={link.href}>
-                <MenuRow link={link} tone={tone} onNavigate={onNavigate} hover="hover:bg-[#efedf7]" />
+                <MenuRow link={link} tone={tone} onNavigate={onNavigate} hover="hover:bg-lav-1" />
               </li>
             ))}
           </ul>
@@ -413,7 +413,7 @@ function BusinessLayout({ item, onNavigate, reduce }: LayoutProps) {
       </Column>
 
       <div className="flex items-center px-2" aria-hidden="true">
-        <span className="grid size-9 place-items-center rounded-full border border-[#dde0e4] bg-white text-brand shadow-[0_8px_18px_-10px_rgba(7,13,23,0.4)]">
+        <span className="grid size-9 place-items-center rounded-full border border-line bg-white text-brand shadow-[0_8px_18px_-10px_rgba(7,13,23,0.4)]">
           <ChevronRight className="size-4" />
         </span>
       </div>
@@ -430,13 +430,13 @@ function BusinessLayout({ item, onNavigate, reduce }: LayoutProps) {
                 {!last ? (
                   <span
                     aria-hidden="true"
-                    className="absolute left-[1.35rem] top-10 h-[calc(100%-1.5rem)] w-px bg-[#c4e1ec]"
+                    className="absolute left-[1.35rem] top-10 h-[calc(100%-1.5rem)] w-px bg-sky-2"
                   />
                 ) : null}
                 <Link
                   href={link.href}
                   onClick={onNavigate}
-                  className="group flex items-start gap-3 rounded-xl p-2.5 no-underline transition-colors duration-200 hover:bg-[#f3f7f9]"
+                  className="group flex items-start gap-3 rounded-xl p-2.5 no-underline transition-colors duration-200 hover:bg-sky-1"
                 >
                   <span
                     className={cn(
@@ -453,7 +453,7 @@ function BusinessLayout({ item, onNavigate, reduce }: LayoutProps) {
                       <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                     </span>
                     {text ? (
-                      <span className="mt-0.5 block text-[13px] leading-[1.15rem] text-[#555d6c]">
+                      <span className="mt-0.5 block text-[13px] leading-[1.15rem] text-ink-4">
                         {text}
                       </span>
                     ) : null}
@@ -504,15 +504,15 @@ function ImportLayout({ item, onNavigate, reduce }: LayoutProps) {
         <Link
           href={featured.href}
           onClick={onNavigate}
-          className="group flex items-start gap-4 rounded-2xl bg-brand p-5 text-white no-underline transition-shadow duration-200 hover:shadow-[0_18px_34px_-18px_rgba(17,40,75,0.7)]"
+          className="group flex items-start gap-4 rounded-2xl bg-brand p-5 text-white no-underline transition-shadow duration-200 hover:shadow-[0_18px_34px_-18px_color-mix(in_srgb,var(--color-primary)_70%,transparent)]"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 text-[#f6cfb0] transition-transform duration-200 group-hover:scale-105">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 text-peach-2 transition-transform duration-200 group-hover:scale-105">
             <MenuIcon href={featured.href} className="size-6" strokeWidth={1.7} />
           </span>
           <span className="min-w-0 flex-1">
             <span className="font-display flex items-center justify-between gap-3 text-[1.0625rem] font-bold leading-snug tracking-[-0.01em]">
               {featured.label}
-              <ArrowUpRight className="size-5 shrink-0 text-[#f6cfb0] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="size-5 shrink-0 text-peach-2 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>
             {featuredText ? (
               <span className="mt-1 block text-[13px] leading-5 text-white/65">{featuredText}</span>
@@ -523,14 +523,14 @@ function ImportLayout({ item, onNavigate, reduce }: LayoutProps) {
         <ul className="mt-2 grid grid-cols-2 gap-x-1">
           {rest.map((link) => (
             <li key={link.href}>
-              <MenuRow link={link} tone={tone} onNavigate={onNavigate} hover="hover:bg-[#faefe8]" />
+              <MenuRow link={link} tone={tone} onNavigate={onNavigate} hover="hover:bg-peach-1" />
             </li>
           ))}
         </ul>
       </Column>
 
       <Column index={1} reduce={reduce} className={cn("min-w-0 rounded-2xl p-3.5", tone.soft)}>
-        <Eyebrow className="px-1.5 pb-2 text-[#8a6a58]">{filings.title}</Eyebrow>
+        <Eyebrow className="px-1.5 pb-2 text-peach-ink">{filings.title}</Eyebrow>
         <ul>
           {filings.links.map((link) => (
             <li key={link.href}>
@@ -585,7 +585,7 @@ function MobileMenu({ item, onNavigate }: { item: NavItem; onNavigate: () => voi
                         {link.label}
                       </span>
                       {text ? (
-                        <span className="block truncate text-xs text-[#606a7b]">{text}</span>
+                        <span className="block truncate text-xs text-ink-4">{text}</span>
                       ) : null}
                     </span>
                   </Link>

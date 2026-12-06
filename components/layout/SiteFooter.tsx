@@ -188,7 +188,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-brand-night text-white">
+    <footer className="relative isolate overflow-hidden bg-brand-night text-white">
       <CtaBand />
 
       {/* Link area, framed by thin vertical rules on wide screens */}
@@ -292,6 +292,19 @@ export function SiteFooter() {
           </div>
         </Container>
       </div>
+
+      {/* Breathing room so the watermark shows below the legal row */}
+      {/* <div aria-hidden="true" className="h-6 sm:h-14 lg:h-22" /> */}
+
+      {/* Brand watermark: sits behind the footer content (z -10), cropped by the bottom edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 flex select-none justify-center overflow-hidden"
+      >
+        <span className="font-display  bg-[#e5ecf7] opacity-50 bg-clip-text text-[min(28vw,20rem)] font-bold uppercase leading-[0.8] letter-spacing-[1em] tracking-[-0.04em] text-transparent ">
+          ARKCA
+        </span>
+      </div>
     </footer>
   );
 }
@@ -302,15 +315,15 @@ export function SiteFooter() {
 
 function CtaBand() {
   const rows = [
-    { label: "Plastic waste EPR", status: "Registered", tone: "bg-[#d4e1f7] text-[#26502b]" },
-    { label: "BIS / CRS certification", status: "Documents mapped", tone: "bg-[#e5e1f5] text-[#443b78]" },
-    { label: "IEC registration", status: "Filing in progress", tone: "bg-[#fbe9cf] text-[#7a4a12]" },
+    { label: "Plastic waste EPR", status: "Registered", tone: "bg-mint-2 text-mint-ink" },
+    { label: "BIS / CRS certification", status: "Documents mapped", tone: "bg-lav-2 text-lav-ink" },
+    { label: "IEC registration", status: "Filing in progress", tone: "bg-amber-2 text-amber-ink" },
   ];
 
   return (
     <section
       aria-labelledby="footer-cta-title"
-      className="relative overflow-hidden bg-brand bg-[radial-gradient(60%_90%_at_15%_0%,rgba(242,184,75,0.22),transparent_70%),radial-gradient(55%_80%_at_95%_35%,rgba(83,109,155,0.35),transparent_70%)]"
+      className="relative overflow-hidden bg-brand bg-[radial-gradient(60%_90%_at_15%_0%,color-mix(in_srgb,var(--brand-accent)_22%,transparent),transparent_70%),radial-gradient(55%_80%_at_95%_35%,color-mix(in_srgb,var(--c-mid)_35%,transparent),transparent_70%)]"
     >
       <Container className="relative pt-14 text-center md:pt-20">
         <h2
@@ -324,7 +337,7 @@ function CtaBand() {
         </p>
         <a
           href={consultationHref}
-          className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold !text-brand no-underline shadow-[0_12px_28px_-12px_rgba(242,184,75,0.6)] transition-colors hover:bg-accent-soft"
+          className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold !text-brand no-underline shadow-[0_12px_28px_-12px_color-mix(in_srgb,var(--brand-accent)_60%,transparent)] transition-colors hover:bg-accent-soft"
         >
           Book a Consultation
           <ArrowRight className="size-4" aria-hidden />
@@ -333,42 +346,42 @@ function CtaBand() {
         {/* Peeking preview (illustrative) */}
         <div className="relative mx-auto mt-12 max-w-[44rem] md:mt-16" aria-hidden>
           <div className="absolute left-0 top-10 z-10 hidden items-center gap-2.5 rounded-xl bg-white px-3 py-2 text-left text-brand shadow-[0_14px_30px_-14px_rgba(0,0,0,0.55)] lg:-left-40 lg:flex">
-            <span className="grid size-8 place-items-center rounded-lg bg-[#faefe8] text-[#a4552a]">
+            <span className="grid size-8 place-items-center rounded-lg bg-peach-1 text-peach-ink">
               <BellRing className="size-4" strokeWidth={1.8} />
             </span>
             <span>
               <span className="block text-xs font-semibold leading-4">Annual return</span>
-              <span className="block text-[10px] text-[#606a7b]">Reminder set</span>
+              <span className="block text-[10px] text-ink-4">Reminder set</span>
             </span>
           </div>
           <div className="absolute right-0 top-24 z-10 hidden items-center gap-2.5 rounded-xl bg-white px-3 py-2 text-left text-brand shadow-[0_14px_30px_-14px_rgba(0,0,0,0.55)] lg:-right-44 lg:flex">
-            <span className="grid size-8 place-items-center rounded-lg bg-[#dee7f7] text-[#2f6b3a]">
+            <span className="grid size-8 place-items-center rounded-lg bg-mint-2 text-mint-ink">
               <CircleCheck className="size-4" strokeWidth={1.8} />
             </span>
             <span>
               <span className="block text-xs font-semibold leading-4">Documents verified</span>
-              <span className="block text-[10px] text-[#606a7b]">Ready to file</span>
+              <span className="block text-[10px] text-ink-4">Ready to file</span>
             </span>
           </div>
 
           <div className="h-[11.5rem] overflow-hidden rounded-t-2xl border border-b-0 border-white/20 bg-canvas text-left shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] md:h-[13rem]">
-            <div className="flex items-center gap-1.5 border-b border-[#dde1e8] bg-white px-4 py-2.5">
-              <span className="size-2.5 rounded-full bg-[#ff6b5e]" />
-              <span className="size-2.5 rounded-full bg-[#ffc044]" />
-              <span className="size-2.5 rounded-full bg-[#33c84b]" />
-              <span className="ml-3 text-[11px] font-medium text-[#606a7b]">Your compliance plan</span>
-              <span className="ml-auto rounded-full bg-[#edeff3] px-2 py-0.5 text-[10px] font-semibold text-[#606a7b]">
+            <div className="flex items-center gap-1.5 border-b border-line-2 bg-white px-4 py-2.5">
+              <span className="size-2.5 rounded-full bg-ink-5" />
+              <span className="size-2.5 rounded-full bg-line-2" />
+              <span className="size-2.5 rounded-full bg-soft-2" />
+              <span className="ml-3 text-[11px] font-medium text-ink-4">Your compliance plan</span>
+              <span className="ml-auto rounded-full bg-line px-2 py-0.5 text-[10px] font-semibold text-ink-4">
                 Sample view
               </span>
             </div>
             <div className="space-y-2 p-3.5 md:p-4">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#707b8e]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-5">
                 Compliance overview
               </p>
               {rows.map((row) => (
                 <div
                   key={row.label}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#dde1e8] bg-white px-3.5 py-2.5"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-line-2 bg-white px-3.5 py-2.5"
                 >
                   <span className="min-w-0 truncate text-[13px] font-semibold text-brand">
                     {row.label}

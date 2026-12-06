@@ -42,24 +42,24 @@ type Tone = "mint" | "sky" | "lavender" | "peach";
  */
 const tones: Record<Tone, { card: string; chip: string; icon: string }> = {
   mint: {
-    card: "bg-[linear-gradient(165deg,#abc4ee_0%,#d9e4f7_50%,#bdd1f2_100%)]",
-    chip: "#abc4ee",
-    icon: "text-[#2f7a45]",
+    card: "bg-[linear-gradient(165deg,var(--c-mint-2)_0%,var(--c-mint-1)_50%,var(--c-mint-2)_100%)]",
+    chip: "var(--c-mint-2)",
+    icon: "text-mint-ink",
   },
   sky: {
-    card: "bg-[linear-gradient(165deg,#b5d9e6_0%,#e3f0f5_50%,#c4e1ec_100%)]",
-    chip: "#b5d9e6",
-    icon: "text-[#25728a]",
+    card: "bg-[linear-gradient(165deg,var(--c-sky-2)_0%,var(--c-sky-1)_50%,var(--c-sky-2)_100%)]",
+    chip: "var(--c-sky-2)",
+    icon: "text-sky-ink",
   },
   lavender: {
-    card: "bg-[linear-gradient(165deg,#cfc5f1_0%,#ece9f8_50%,#dcd3f4_100%)]",
-    chip: "#cfc5f1",
-    icon: "text-[#5b44b5]",
+    card: "bg-[linear-gradient(165deg,var(--c-lav-2)_0%,var(--c-lav-1)_50%,var(--c-lav-2)_100%)]",
+    chip: "var(--c-lav-2)",
+    icon: "text-lav-ink",
   },
   peach: {
-    card: "bg-[linear-gradient(165deg,#f6cfb0_0%,#fbeee5_50%,#f7d9c4_100%)]",
-    chip: "#f6cfb0",
-    icon: "text-[#c25a2a]",
+    card: "bg-[linear-gradient(165deg,var(--c-peach-2)_0%,var(--c-peach-1)_50%,var(--c-peach-2)_100%)]",
+    chip: "var(--c-peach-2)",
+    icon: "text-peach-ink",
   },
 };
 
@@ -164,7 +164,7 @@ export function ServicesOverview() {
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-cover bg-center"
           style={{
-            backgroundImage: `linear-gradient(rgba(11,28,55,0.85), rgba(11,28,55,0.85)), url(${SECTION_BG_IMAGE})`,
+            backgroundImage: `linear-gradient(color-mix(in srgb, var(--brand-night) 85%, transparent), color-mix(in srgb, var(--brand-night) 85%, transparent)), url(${SECTION_BG_IMAGE})`,
           }}
         />
       ) : null}
@@ -173,7 +173,7 @@ export function ServicesOverview() {
         <Reveal>
           <header className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75 backdrop-blur">
-              <span className="size-1.5 rounded-full bg-accent shadow-[0_0_0_4px_rgba(242,184,75,0.18)]" />
+              <span className="size-1.5 rounded-full bg-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand-accent)_18%,transparent)]" />
               What we do
             </p>
             <h2
@@ -228,7 +228,7 @@ export function ServicesOverview() {
             <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
               <a
                 href={consultationHref}
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold !text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_12px_28px_-10px_rgba(17,40,75,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold !text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_12px_28px_-10px_color-mix(in_srgb,var(--color-primary)_70%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 Book a consultation
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -290,7 +290,7 @@ function ServiceCard({ category }: { category: Category }) {
           <li key={c.href}>
             <Link
               href={c.href}
-              className="group/chip inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[13px] font-medium leading-none text-brand shadow-[0_1px_2px_rgba(17,40,75,0.06),0_0_0_1px_rgba(17,40,75,0.05)] no-underline transition-colors duration-200 hover:bg-[var(--chip-hover)] focus-visible:bg-[var(--chip-hover)]"
+              className="group/chip inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[13px] font-medium leading-none text-brand shadow-[0_1px_2px_color-mix(in_srgb,var(--color-primary)_6%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-primary)_5%,transparent)] no-underline transition-colors duration-200 hover:bg-[var(--chip-hover)] focus-visible:bg-[var(--chip-hover)]"
             >
               {c.label}
               <ArrowRight
@@ -314,7 +314,7 @@ function ServiceCard({ category }: { category: Category }) {
 
 function Panel({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   return (
-    <div className="h-[12.5rem] overflow-hidden rounded-tl-2xl bg-white/90 p-4 shadow-[0_24px_40px_-18px_rgba(17,40,75,0.35),0_0_0_1px_rgba(17,40,75,0.05)]">
+    <div className="h-[12.5rem] overflow-hidden rounded-tl-2xl bg-white/90 p-4 shadow-[0_24px_40px_-18px_color-mix(in_srgb,var(--color-primary)_35%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-primary)_5%,transparent)]">
       <p className="mb-3 flex items-center justify-between gap-2 text-xs font-semibold text-brand/60">
         {title}
         {aside}
@@ -329,7 +329,7 @@ function Pill({ tone, children }: { tone: "ok" | "warn"; children: ReactNode }) 
     <span
       className={cn(
         "rounded-full px-2 py-1 text-[11px] font-semibold",
-        tone === "ok" ? "bg-[#d7e2f4] text-[#1e5c38]" : "bg-[#fbe9c6] text-[#8a5200]",
+        tone === "ok" ? "bg-mint-2 text-mint-ink" : "bg-amber-2 text-amber-ink",
       )}
     >
       {children}
@@ -351,7 +351,7 @@ function EprVisual() {
             <span className="text-brand/70">{r.label}</span>
             <span className="h-2 overflow-hidden rounded-full bg-brand/10">
               <span
-                className="block h-full rounded-full bg-gradient-to-r from-[#3f9a5c] to-accent-soft"
+                className="block h-full rounded-full bg-gradient-to-r from-mint-ink to-accent-soft"
                 style={{ width: `${r.value}%` }}
               />
             </span>
@@ -377,7 +377,7 @@ function LicenceVisual() {
             key={r.label}
             className="relative grid size-[4.25rem] place-items-center rounded-full"
             style={{
-              background: `conic-gradient(#5b44b5 ${r.value}%, rgba(17,40,75,0.09) 0)`,
+              background: `conic-gradient(var(--c-lav-ink) ${r.value}%, color-mix(in srgb, var(--color-primary) 9%, transparent) 0)`,
             }}
           >
             <span className="absolute inset-[7px] rounded-full bg-white" />
@@ -406,7 +406,7 @@ function SetupVisual() {
             <span
               className={cn(
                 "grid size-[1.125rem] shrink-0 place-items-center rounded-full text-white",
-                r.ok ? "bg-[#2f9a5f]" : "bg-[#e9a227]",
+                r.ok ? "bg-mint-ink" : "bg-amber-ink",
               )}
             >
               <svg viewBox="0 0 12 12" className="size-2.5" aria-hidden="true">
@@ -451,15 +451,15 @@ function ImportVisual() {
               <span
                 className={cn(
                   "absolute left-[6px] top-1/2 h-full w-0.5",
-                  s.state === "done" ? "bg-[#2f9a5f]" : "bg-brand/12",
+                  s.state === "done" ? "bg-mint-ink" : "bg-brand/12",
                 )}
               />
             )}
             <span
               className={cn(
                 "relative z-10 size-3.5 shrink-0 rounded-full border-2 bg-white",
-                s.state === "done" && "border-[#2f9a5f] bg-[#2f9a5f]",
-                s.state === "current" && "border-[#e9a227] shadow-[0_0_0_4px_rgba(233,162,39,0.22)]",
+                s.state === "done" && "border-mint-ink bg-mint-ink",
+                s.state === "current" && "border-amber-ink shadow-[0_0_0_4px_color-mix(in_srgb,var(--c-amber-ink)_22%,transparent)]",
                 s.state === "todo" && "border-brand/20",
               )}
             />

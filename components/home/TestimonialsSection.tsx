@@ -69,20 +69,20 @@ function FeaturedReview({ t }: { t: Testimonial }) {
           <Avatar name={t.name} className="size-14 text-base" />
           <div>
             <p className="font-display text-lg font-bold leading-tight">{t.name}</p>
-            <p className="mt-0.5 text-sm text-[#555d6c]">Reviewed on Google</p>
+            <p className="mt-0.5 text-sm text-ink-4">Reviewed on Google</p>
           </div>
         </div>
 
         <div>
           <Stars value={5} size="size-5" className="text-brand" />
-          <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#606a7b]">
+          <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-4">
             What stood out
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {t.traits?.map((trait) => (
               <li
                 key={trait}
-                className="rounded-full border border-[#d7dce5] bg-white px-3.5 py-1.5 text-[13px] font-medium"
+                className="rounded-full border border-line-2 bg-white px-3.5 py-1.5 text-[13px] font-medium"
               >
                 {trait}
               </li>
@@ -124,14 +124,14 @@ export function TestimonialsSection({ id = "testimonials" }: { id?: string }) {
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="relative overflow-x-clip bg-brand-night bg-[radial-gradient(55%_70%_at_90%_0%,rgba(242,184,75,0.16),transparent_70%),radial-gradient(50%_60%_at_0%_100%,rgba(70,110,190,0.22),transparent_70%)] py-16 text-white md:py-24"
+      className="relative overflow-x-clip bg-brand-night bg-[radial-gradient(55%_70%_at_90%_0%,color-mix(in_srgb,var(--brand-accent)_16%,transparent),transparent_70%),radial-gradient(50%_60%_at_0%_100%,color-mix(in_srgb,var(--c-mid)_22%,transparent),transparent_70%)] py-16 text-white md:py-24"
     >
       <Container>
         <Reveal>
           <header className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">
-                <span className="size-1.5 rounded-full bg-accent shadow-[0_0_0_4px_rgba(242,184,75,0.2)]" />
+                <span className="size-1.5 rounded-full bg-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand-accent)_20%,transparent)]" />
                 Testimonials
               </p>
               <h2

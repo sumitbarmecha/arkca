@@ -1,8 +1,19 @@
+import fs from "node:fs";
+import path from "node:path";
 import { CalendarClock, Layers, Ship, type LucideIcon } from "lucide-react";
+import { CoverPhoto } from "@/components/blog/CoverPhoto";
 import type { BlogIcon, BlogPost, BlogTone } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 
-/** Placeholder cover artwork until real blog images exist. Uses facts from the post. */
+/** Use the file in /public when it exists, otherwise the live image URL. */
+function coverSrc(image: string, remoteImage?: string) {
+  if (image.startsWith("http")) return image;
+  const file = path.join(process.cwd(), "public", image.replace(/^\//, ""));
+  if (fs.existsSync(file)) return image;
+  return remoteImage || image;
+}
+
+/** Illustrated cover used only when a post has no featured image. */
 
 const icons: Record<BlogIcon, LucideIcon> = {
   calendar: CalendarClock,
@@ -12,34 +23,51 @@ const icons: Record<BlogIcon, LucideIcon> = {
 
 const tones: Record<BlogTone, { bg: string; ink: string; chip: string }> = {
   peach: {
-    bg: "linear-gradient(160deg,#fbf1ea 0%,#f4d9c7 100%)",
-    ink: "text-[#a4552a]",
-    chip: "bg-white/80 text-[#7a3f1d]",
+    bg: "linear-gradient(160deg,var(--c-peach-1) 0%,var(--c-peach-2) 100%)",
+    ink: "text-peach-ink",
+    chip: "bg-white/80 text-peach-ink",
   },
   sky: {
-    bg: "linear-gradient(160deg,#edf5f8 0%,#cbe2ec 100%)",
-    ink: "text-[#1f6a86]",
-    chip: "bg-white/80 text-[#1f4a5c]",
+    bg: "linear-gradient(160deg,var(--c-sky-1) 0%,var(--c-sky-2) 100%)",
+    ink: "text-sky-ink",
+    chip: "bg-white/80 text-sky-ink",
   },
   mint: {
-    bg: "linear-gradient(160deg,#e9effa 0%,#c1d1ed 100%)",
-    ink: "text-[#2f6b3a]",
-    chip: "bg-white/80 text-[#26502b]",
+    bg: "linear-gradient(160deg,var(--c-mint-1) 0%,var(--c-mint-2) 100%)",
+    ink: "text-mint-ink",
+    chip: "bg-white/80 text-mint-ink",
   },
   lavender: {
-    bg: "linear-gradient(160deg,#f1effa 0%,#d9d4f0 100%)",
-    ink: "text-[#5a4fa0]",
-    chip: "bg-white/80 text-[#443b78]",
+    bg: "linear-gradient(160deg,var(--c-lav-1) 0%,var(--c-lav-2) 100%)",
+    ink: "text-lav-ink",
+    chip: "bg-white/80 text-lav-ink",
   },
 };
 
 export function BlogCover({
   post,
   className,
+  priority = false,
+  sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
 }: {
-  post: Pick<BlogPost, "category" | "tone" | "icon" | "cover">;
+  post: Pick<BlogPost, "category" | "tone" | "icon" | "cover" | "image" | "remoteImage" | "imageAlt">;
   className?: string;
+  priority?: boolean;
+  sizes?: string;
 }) {
+  if (post.image) {
+    return (
+      <div className={cn("relative isolate overflow-hidden bg-soft-2", className)}>
+        <CoverPhoto
+          image={coverSrc(post.image, post.remoteImage)}
+          alt={post.imageAlt}
+          priority={priority}
+          sizes={sizes}
+        />
+      </div>
+    );
+  }
+
   const tone = tones[post.tone];
   const Icon = icons[post.icon];
 
@@ -70,12 +98,12 @@ export function BlogCover({
         {post.cover.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl bg-white/90 px-3 py-2.5 shadow-[0_8px_20px_-14px_rgba(17,40,75,0.45)]"
+            className="rounded-xl bg-white/90 px-3 py-2.5 shadow-[0_8px_20px_-14px_color-mix(in_srgb,var(--color-primary)_45%,transparent)]"
           >
             <p className={cn("font-display text-[15px] font-bold leading-5 sm:text-base", tone.ink)}>
               {stat.value}
             </p>
-            <p className="mt-0.5 text-[11px] leading-4 text-[#555d6c]">{stat.label}</p>
+            <p className="mt-0.5 text-[11px] leading-4 text-ink-4">{stat.label}</p>
           </div>
         ))}
       </div>

@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-brand text-white hover:bg-brand-deep",
-        outline: "border border-[#e1e4e8] bg-white text-[#121417] hover:bg-[#f4f6f8]",
+        outline: "border border-line bg-white text-ink hover:bg-soft",
         link: "h-auto rounded-none px-0 text-brand underline-offset-4 hover:underline",
       },
       size: {

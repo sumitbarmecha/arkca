@@ -46,7 +46,7 @@ export function HomeFirstView() {
         </motion.h1>
 
         <motion.p
-          className="mt-4 max-w-2xl text-base leading-7 text-[#525252] md:mt-5 md:text-lg md:leading-8"
+          className="mt-4 max-w-2xl text-base leading-7 text-ink-3 md:mt-5 md:text-lg md:leading-8"
           {...fadeUp(0.14)}
         >
           EPR registration, product licences, company setup, and import filings for businesses that
@@ -57,7 +57,7 @@ export function HomeFirstView() {
           <Button
             asChild
             size="lg"
-            className="rounded-xl px-6 transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(17,40,75,0.18)]"
+            className="rounded-xl px-6 transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_color-mix(in_srgb,var(--color-primary)_18%,transparent)]"
           >
             <a href={consultationHref}>Book a Consultation</a>
           </Button>
@@ -69,7 +69,7 @@ export function HomeFirstView() {
       </Container>
 
       <motion.div
-        className="border-t border-[#e5e8ee]"
+        className="border-t border-line"
         initial={live ? { opacity: 0, y: 16 } : false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: live ? 0.55 : 0, delay: live ? 0.42 : 0, ease }}
@@ -82,7 +82,7 @@ export function HomeFirstView() {
                 className={
                   index === 0
                     ? "text-left lg:pr-8"
-                    : "text-left lg:border-l lg:border-[#e5e8ee] lg:px-8 last:lg:pr-0"
+                    : "text-left lg:border-l lg:border-line lg:px-8 last:lg:pr-0"
                 }
                 initial={live ? { opacity: 0, y: 14 } : false}
                 animate={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ export function HomeFirstView() {
                 <p className="font-display text-2xl font-bold tracking-[-0.02em] text-brand md:text-[1.75rem]">
                   {stat.value}
                 </p>
-                <p className="mt-2 max-w-[16rem] text-sm leading-6 text-[#606a7b]">{stat.label}</p>
+                <p className="mt-2 max-w-[16rem] text-sm leading-6 text-ink-4">{stat.label}</p>
               </motion.div>
             ))}
           </div>

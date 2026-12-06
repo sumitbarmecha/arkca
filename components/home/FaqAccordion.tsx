@@ -29,8 +29,8 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
             className={cn(
               "rounded-2xl border bg-white transition-shadow duration-300",
               isOpen
-                ? "border-[#c1ccde] shadow-[0_16px_36px_-24px_rgba(17,40,75,0.4)]"
-                : "border-[#d6dde9]",
+                ? "border-line-2 shadow-[0_16px_36px_-24px_color-mix(in_srgb,var(--color-primary)_40%,transparent)]"
+                : "border-line-2",
             )}
           >
             <h3>
@@ -50,7 +50,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                     "grid size-8 shrink-0 place-items-center rounded-full border transition-colors duration-200",
                     isOpen
                       ? "border-brand bg-brand text-accent"
-                      : "border-[#c8ced8] text-brand",
+                      : "border-line-2 text-brand",
                   )}
                   aria-hidden
                 >
@@ -75,7 +75,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 )}
               >
                 <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-                  <p className="max-w-2xl text-[15px] leading-7 text-[#4a525f]">{item.answer}</p>
+                  <p className="max-w-2xl text-[15px] leading-7 text-ink-3">{item.answer}</p>
                   {item.link ? (
                     <Link
                       href={item.link.href}

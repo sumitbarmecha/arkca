@@ -514,6 +514,11 @@ export const eprStreams: EprStream[] = [
         answer: "It applies to vehicle manufacturers and importers under the ELV rules.",
       },
       {
+        question: "Which vehicles are covered under ELV EPR?",
+        answer:
+          "End-of-life passenger and commercial vehicles: cars, MUVs and SUVs, two and three wheelers, trucks, buses, trailers and LCVs, and electric vehicles including e-rickshaws and e-carts.",
+      },
+      {
         question: "Who regulates ELV EPR?",
         answer: "MoEF&CC and CPCB oversee ELV compliance.",
       },
@@ -585,6 +590,14 @@ export const eprStreams: EprStream[] = [
       "Digital Signature Certificate (DSC)",
     ],
     faqs: [
+      {
+        question: "Who must comply with EPR for solid waste?",
+        answer: "Producers, importers and brand owners, and bulk waste generators as defined in the rules.",
+      },
+      {
+        question: "Are recycling targets mandatory?",
+        answer: "Yes. Targets follow the prescribed guidelines for the notified categories.",
+      },
       {
         question: "Is EPR mandatory for all solid waste?",
         answer: "It applies to the categories notified under the rules.",
@@ -658,6 +671,14 @@ export const eprStreams: EprStream[] = [
         answer: "Producers, importers and brand owners. Recyclers and bulk consumers also have responsibilities.",
       },
       {
+        question: "Which metals are covered?",
+        answer: "Aluminium, copper, zinc, lead and their alloys.",
+      },
+      {
+        question: "Who regulates non-ferrous metal EPR?",
+        answer: "CPCB and State Pollution Control Boards.",
+      },
+      {
         question: "Is a recycler agreement required?",
         answer: "Yes. An authorised recycler tie-up is required.",
       },
@@ -717,6 +738,10 @@ export const eprStreams: EprStream[] = [
       {
         question: "Are recycling targets compulsory?",
         answer: "Yes. Annual recovery targets must be met, and an authorised recycler partnership is required.",
+      },
+      {
+        question: "Who regulates EPR for packaging and sanitary waste?",
+        answer: "CPCB and State Pollution Control Boards.",
       },
     ],
   },
@@ -780,6 +805,10 @@ export const eprStreams: EprStream[] = [
       {
         question: "Who is responsible under C&D EPR?",
         answer: "Builders, developers and infrastructure project owners.",
+      },
+      {
+        question: "Is C&D waste registration mandatory?",
+        answer: "Yes, for projects that generate a significant amount of debris.",
       },
       {
         question: "Which authority regulates it?",

@@ -15,14 +15,14 @@ export function InsightsSection() {
     <section
       id="insights"
       aria-labelledby="insights-title"
-      className="overflow-x-clip border-t border-[#e5e8ee] bg-white py-16 md:py-24"
+      className="overflow-x-clip border-t border-line bg-white py-16 md:py-24"
     >
       <Container>
         <Reveal>
           <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#d7dce5] bg-canvas px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#47505e]">
-                <span className="size-1.5 rounded-full bg-[#536d9b] shadow-[0_0_0_4px_rgba(83,109,155,0.18)]" />
+              <p className="inline-flex items-center gap-2 rounded-full border border-line-2 bg-canvas px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">
+                <span className="size-1.5 rounded-full bg-mid shadow-[0_0_0_4px_color-mix(in_srgb,var(--c-mid)_18%,transparent)]" />
                 Insights
               </p>
               <h2
@@ -31,7 +31,7 @@ export function InsightsSection() {
               >
                 Stay ahead of every notice and deadline
               </h2>
-              <p className="mt-4 text-[15px] leading-7 text-[#555d6c] md:text-base">
+              <p className="mt-4 text-[15px] leading-7 text-ink-4 md:text-base">
                 Plain-language updates on EPR, imports and registrations, written for the people who
                 have to act on them.
               </p>
@@ -48,7 +48,7 @@ export function InsightsSection() {
         </Reveal>
 
         <Reveal delay={0.05} className="mt-10 md:mt-12">
-          <ArkSlider label="ARKCA insights" tone="light">
+          <ArkSlider label="ARKCA insights" tone="light" alwaysSlide desktopColumns={3}>
             {blogPosts.map((post) => (
               <BlogCard key={post.slug} post={post} />
             ))}

@@ -41,7 +41,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group inline-flex h-10 w-max items-center justify-center rounded-xl px-3 py-2 text-sm font-medium text-brand transition-colors hover:bg-[#eff1f5] focus:bg-[#eff1f5] focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-[#eff1f5]",
+  "group inline-flex h-10 w-max items-center justify-center rounded-xl px-3 py-2 text-sm font-medium text-brand transition-colors hover:bg-soft-2 focus:bg-soft-2 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-soft-2",
 );
 
 function NavigationMenuTrigger({
@@ -98,7 +98,7 @@ function NavigationMenuViewport({
     <div className="absolute left-1/2 top-full flex w-full -translate-x-1/2 justify-center">
       <NavigationMenuPrimitive.Viewport
         className={cn(
-          "origin-top-center relative mt-3 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-2xl border border-[#e1e4e8] bg-white text-[#121417] shadow-[0_12px_32px_-4px_rgba(10,10,10,0.08),0_4px_12px_rgba(10,10,10,0.03)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--radix-navigation-menu-viewport-width)]",
+          "origin-top-center relative mt-3 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-2xl border border-line bg-white text-ink shadow-[0_12px_32px_-4px_rgba(10,10,10,0.08),0_4px_12px_rgba(10,10,10,0.03)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--radix-navigation-menu-viewport-width)]",
           className,
         )}
         {...props}

@@ -60,12 +60,15 @@ export type Founder = {
   initials: string;
   role: string;
   bio: string[];
+  /** Path under /public. Initials are shown when there is no photo. */
+  image?: string;
 };
 
 export const founders: Founder[] = [
   {
     name: "Rajesh Agarwal",
     initials: "RA",
+    image: "/images/about/rajesh.png",
     role: "Founder & Managing Partner",
     bio: [
       "Rajesh steers ARKCA Corporate with a strategic vision to simplify complex regulatory frameworks and support business excellence through comprehensive compliance, certification and advisory services.",

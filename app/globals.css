@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 @import "../styles/tokens.css";
 
 @theme inline {
@@ -11,6 +11,34 @@
   --color-accent: var(--brand-accent);
   --color-accent-soft: var(--brand-accent-soft);
   --color-canvas: var(--brand-canvas);
+
+  /* Neutrals and tone families (values per palette in styles/tokens.css) */
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-ink-4: var(--c-ink-4);
+  --color-ink-5: var(--c-ink-5);
+  --color-line: var(--c-line);
+  --color-line-2: var(--c-line-2);
+  --color-soft: var(--c-soft);
+  --color-soft-2: var(--c-soft-2);
+  --color-mid: var(--c-mid);
+  --color-mid-2: var(--c-mid-2);
+  --color-mint-1: var(--c-mint-1);
+  --color-mint-2: var(--c-mint-2);
+  --color-mint-ink: var(--c-mint-ink);
+  --color-lav-1: var(--c-lav-1);
+  --color-lav-2: var(--c-lav-2);
+  --color-lav-ink: var(--c-lav-ink);
+  --color-sky-1: var(--c-sky-1);
+  --color-sky-2: var(--c-sky-2);
+  --color-sky-ink: var(--c-sky-ink);
+  --color-peach-1: var(--c-peach-1);
+  --color-peach-2: var(--c-peach-2);
+  --color-peach-ink: var(--c-peach-ink);
+  --color-amber-1: var(--c-amber-1);
+  --color-amber-2: var(--c-amber-2);
+  --color-amber-ink: var(--c-amber-ink);
 }
 
 *,
@@ -98,6 +126,53 @@ main {
 
 .font-display {
   font-family: var(--font-display);
+}
+
+/* Gentle idle float for decorative cards. Disabled by the reduced-motion rule below. */
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Minimal scrollbar for small scroll areas such as the article table of contents. */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-primary) 28%, transparent) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  border-radius: 999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-primary) 50%, transparent);
+}
+
+/* Scrolls but shows no scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .submenu[hidden] {
@@ -189,3 +264,4 @@ main {
     scroll-behavior: auto !important;
   }
 }
+

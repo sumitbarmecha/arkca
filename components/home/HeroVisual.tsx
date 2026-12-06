@@ -28,9 +28,9 @@ const streams: Stream[] = [
 ];
 
 const toneStyles = {
-  done: { pill: "bg-[#d7e2f4] text-[#1e5c38]", bar: "bg-[#2f9a5f]" },
-  active: { pill: "bg-[#fbe9c6] text-[#8a5200]", bar: "bg-[#e9a227]" },
-  todo: { pill: "bg-[#e4e7ed] text-[#414853]", bar: "bg-[#5c7bb1]" },
+  done: { pill: "bg-mint-2 text-mint-ink", bar: "bg-mint-ink" },
+  active: { pill: "bg-amber-2 text-amber-ink", bar: "bg-amber-ink" },
+  todo: { pill: "bg-line text-ink-2", bar: "bg-mid" },
 } as const;
 
 const READINESS = 78;
@@ -43,38 +43,38 @@ export function HeroVisual() {
     <MotionConfig reducedMotion="user">
     <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
       {/* Backdrop panel: swap for a photo any time */}
-      <div className="rounded-[1.75rem] bg-[#cfdaed] p-4 pb-10 pt-14 sm:rounded-[2rem] sm:p-8 sm:pb-12 sm:pt-16">
+      <div className="rounded-[1.75rem] bg-line-2 p-4 pb-10 pt-14 sm:rounded-[2rem] sm:p-8 sm:pb-12 sm:pt-16">
         <motion.div
-          className="rounded-2xl border border-white/80 bg-white p-4 shadow-[0_30px_60px_-30px_rgba(17,40,75,0.35)] sm:p-5"
+          className="rounded-2xl border border-white/80 bg-white p-4 shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--color-primary)_35%,transparent)] sm:p-5"
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.15, ease }}
         >
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7f899a]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-5">
                 Compliance overview
               </p>
               <p className="font-display mt-1 text-base font-bold text-brand sm:text-lg">
                 EPR registrations
               </p>
             </div>
-            <span className="rounded-full border border-[#e0e2e6] bg-[#f4f6f8] px-2.5 py-1 text-[11px] font-medium text-[#606a7b]">
+            <span className="rounded-full border border-line bg-soft px-2.5 py-1 text-[11px] font-medium text-ink-4">
               Sample view
             </span>
           </div>
 
           {/* Readiness ring */}
-          <div className="mt-4 flex items-center gap-4 rounded-xl bg-[#f4f6f8] p-3.5 sm:p-4">
+          <div className="mt-4 flex items-center gap-4 rounded-xl bg-soft p-3.5 sm:p-4">
             <div className="relative size-[4.5rem] shrink-0 sm:size-20">
               <svg viewBox="0 0 80 80" className="size-full -rotate-90" aria-hidden="true">
-                <circle cx="40" cy="40" r={RING_R} fill="none" stroke="#d9dfea" strokeWidth="8" />
+                <circle cx="40" cy="40" r={RING_R} fill="none" stroke="var(--c-line-2)" strokeWidth="8" />
                 <motion.circle
                   cx="40"
                   cy="40"
                   r={RING_R}
                   fill="none"
-                  stroke="#11284b"
+                  stroke="var(--color-primary)"
                   strokeWidth="8"
                   strokeLinecap="round"
                   strokeDasharray={RING_C}
@@ -89,7 +89,7 @@ export function HeroVisual() {
             </div>
             <div>
               <p className="text-sm font-semibold text-brand">Filing readiness</p>
-              <p className="mt-0.5 text-[13px] leading-5 text-[#555d6c]">
+              <p className="mt-0.5 text-[13px] leading-5 text-ink-4">
                 Documents mapped, portal filing is the next step.
               </p>
             </div>
@@ -103,9 +103,9 @@ export function HeroVisual() {
               return (
                 <li
                   key={s.label}
-                  className="flex items-center gap-3 rounded-xl border border-[#e5e8ee] p-3"
+                  className="flex items-center gap-3 rounded-xl border border-line p-3"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#e5ebf6] text-brand">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-soft-2 text-brand">
                     <Icon className="size-[18px]" strokeWidth={1.8} />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -120,7 +120,7 @@ export function HeroVisual() {
                         {s.status}
                       </span>
                     </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#e8eaef]">
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
                       <motion.div
                         className={cn("h-full rounded-full", t.bar)}
                         initial={{ width: 0 }}
@@ -143,12 +143,12 @@ export function HeroVisual() {
         duration={5}
         className="-left-1 top-1.5 sm:-left-5 sm:top-4"
       >
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#fbe9c6] text-[#8a5200]">
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-amber-2 text-amber-ink">
           <CalendarClock className="size-[18px]" strokeWidth={1.8} />
         </span>
         <div>
           <p className="text-xs font-semibold text-brand">Annual return</p>
-          <p className="text-[11px] text-[#606a7b]">Reminder set</p>
+          <p className="text-[11px] text-ink-4">Reminder set</p>
         </div>
       </Float>
 
@@ -158,12 +158,12 @@ export function HeroVisual() {
         duration={6}
         className="-right-1 bottom-1 sm:-right-5 sm:bottom-3"
       >
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#d7e2f4] text-[#1e5c38]">
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-mint-2 text-mint-ink">
           <BadgeCheck className="size-[18px]" strokeWidth={1.8} />
         </span>
         <div>
           <p className="text-xs font-semibold text-brand">Documents verified</p>
-          <p className="text-[11px] text-[#606a7b]">Ready to file</p>
+          <p className="text-[11px] text-ink-4">Ready to file</p>
         </div>
       </Float>
     </div>
@@ -187,7 +187,7 @@ function Float({
   return (
     <motion.div
       className={cn(
-        "absolute flex items-center gap-2.5 rounded-xl border border-[#e0e2e6] bg-white py-2 pl-2 pr-3.5 shadow-[0_16px_36px_-14px_rgba(17,40,75,0.3)]",
+        "absolute flex items-center gap-2.5 rounded-xl border border-line bg-white py-2 pl-2 pr-3.5 shadow-[0_16px_36px_-14px_color-mix(in_srgb,var(--color-primary)_30%,transparent)]",
         className,
       )}
       initial={{ opacity: 0, y: 12 }}
