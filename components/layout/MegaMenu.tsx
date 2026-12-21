@@ -28,11 +28,13 @@ type MegaMenuProps = {
 
 type LayoutProps = { item: NavItem; onNavigate: () => void; reduce: boolean };
 
+const menuWidth = "w-[min(1280px,calc(100vw-3.5rem))]";
+
 const widths: Record<string, string> = {
-  epr: "w-[min(1040px,calc(100vw-7.5rem))]",
-  licences: "w-[min(1120px,calc(100vw-7.5rem))]",
-  business: "w-[min(900px,calc(100vw-7.5rem))]",
-  import: "w-[min(900px,calc(100vw-7.5rem))]",
+  epr: menuWidth,
+  licences: menuWidth,
+  business: menuWidth,
+  import: menuWidth,
 };
 
 export function MegaMenu({ item, onNavigate, variant = "desktop" }: MegaMenuProps) {
@@ -48,7 +50,7 @@ export function MegaMenu({ item, onNavigate, variant = "desktop" }: MegaMenuProp
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: reduce ? 0 : 0.22, ease }}
     >
-      <div className={widths[item.id] ?? "w-[min(760px,calc(100vw-7.5rem))]"}>
+      <div className={widths[item.id] ?? menuWidth}>
         <GroupsLayout item={item} onNavigate={onNavigate} reduce={reduce} />
       </div>
 

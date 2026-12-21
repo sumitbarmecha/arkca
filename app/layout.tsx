@@ -33,7 +33,7 @@ export type HeadingFont =
   | "instrument"
   | "satoshi";
 
-const HEADING_FONT: HeadingFont = "forum";
+const HEADING_FONT: HeadingFont = "source";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-inter" });
 const forum = Forum({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-forum" });
