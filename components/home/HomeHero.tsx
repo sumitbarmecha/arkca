@@ -29,7 +29,8 @@ export function HomeHero() {
         <div className="grid items-center gap-12 pb-14 pt-8 sm:pt-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-14 lg:pb-20 lg:pt-16 xl:gap-20">
           {/* Copy */}
           <div>
-            <div className="hero-rise" style={delay(0.02)}>
+            {/* Hidden for now (not deleted): "10 EPR streams covered" chip. Remove `hidden` to restore. */}
+            <div className="hero-rise hidden" style={delay(0.02)}>
               <Link
                 href="/service/epr/"
                 className="group inline-flex items-center gap-2.5 rounded-full border border-line-2 bg-white py-1.5 pl-2.5 pr-3 text-[13px] font-medium text-brand no-underline shadow-[0_1px_2px_color-mix(in_srgb,var(--color-primary)_4%,transparent)] transition-colors hover:border-brand/40"
@@ -45,7 +46,7 @@ export function HomeHero() {
 
             <h1
               id="hero-title"
-              className="hero-rise font-display mt-5 text-[2.35rem] font-bold leading-[1.06] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.4rem] xl:text-[3.9rem]"
+              className="hero-rise font-display text-[1.95rem] font-bold leading-[1.06] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.4rem] xl:text-[3.9rem]"
               style={delay(0.1)}
             >
               Compliance clarity for{" "}
@@ -63,21 +64,23 @@ export function HomeHero() {
             </p>
 
             <div
-              className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+              className="hero-rise mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8"
               style={delay(0.26)}
             >
+              {/* Desktop already shows "Book a Consultation" in the header, so this one is mobile only. */}
               <a
                 href={consultationHref}
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_16px_30px_-12px_color-mix(in_srgb,var(--color-primary)_70%,transparent)]"
+                className="group inline-flex items-center gap-2 self-start border-b border-brand pb-0.5 text-[15px] font-semibold !text-brand no-underline min-[1440px]:hidden"
               >
                 Book a consultation
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </a>
               <Link
                 href="/service/epr/"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-brand/20 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:border-brand/60"
+                className="group inline-flex items-center gap-2 self-start border-b border-brand pb-0.5 text-[15px] font-semibold !text-brand no-underline"
               >
                 Explore EPR services
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
 
@@ -89,7 +92,8 @@ export function HomeHero() {
               <span>30-minute consultation call · Delhi · Mumbai · Kolkata · Guwahati</span>
             </p>
 
-            <div className="hero-rise mt-8 border-t border-line pt-6" style={delay(0.36)}>
+            {/* Hidden for now (not deleted): "Jump to" quick links. Remove `hidden` to restore. */}
+            <div className="hero-rise mt-8 hidden border-t border-line pt-6" style={delay(0.36)}>
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-5">
                 Jump to
               </p>

@@ -1,4 +1,5 @@
 import type { FaqEntry } from "@/components/home/FaqExplorer";
+import { moreLicences } from "@/lib/licences-more";
 import { consultationHref } from "@/lib/navigation";
 
 /**
@@ -23,14 +24,36 @@ export type LicenceService = {
   whyTitle: string;
   why: { title: string; text: string }[];
   documentsIntro: string;
+  /** Empty when the live page lists none (the documents FAQ is then skipped). */
   documents: string[];
+  /** Defaults to licences. "business" uses the business-setup breadcrumb and base path. */
+  group?: ServiceGroup;
   /** Live-page FAQs, rephrased. Documents FAQ is added first automatically. */
   faqs: { question: string; answer: string }[];
 };
 
 export const licenceBase = "/service/certification-and-compliances";
+export const businessBase = "/service/business-setup-certifications";
+export const customsBase = "/service/other-certification-services";
+export const freightBase = "/service/other-services";
 
-export const licenceServices: LicenceService[] = [
+export type ServiceGroup = "business" | "customs" | "freight";
+
+/** Breadcrumb and eyebrow wording per group. Licences is the default. */
+export function groupInfo(g?: ServiceGroup) {
+  switch (g) {
+    case "business":
+      return { label: "Business Setup", base: businessBase, eyebrow: "Business setup" };
+    case "customs":
+      return { label: "Customs & DGFT", base: customsBase, eyebrow: "Import and customs" };
+    case "freight":
+      return { label: "Freight & Authorisations", base: freightBase, eyebrow: "Freight and authorisations" };
+    default:
+      return { label: "Licences & Certifications", base: licenceBase, eyebrow: "Licences" };
+  }
+}
+
+const capexil: LicenceService[] = [
   {
     slug: "capexil",
     name: "CAPEXIL",
@@ -101,18 +124,25 @@ export const licenceServices: LicenceService[] = [
   },
 ];
 
+/** In live-menu order. The other 19 live in lib/licences-more.ts. */
+export const licenceServices: LicenceService[] = [...capexil, ...moreLicences];
+
 export function getLicence(slug: string) {
   return licenceServices.find((s) => s.slug === slug);
 }
 
 export function licenceFaqs(s: LicenceService): FaqEntry[] {
   return [
-    {
-      topic: "Documents",
-      question: `What documents are needed for ${s.name}?`,
-      answer: s.documentsIntro,
-      list: s.documents,
-    },
+    ...(s.documents.length
+      ? [
+          {
+            topic: "Documents",
+            question: `What documents are needed for ${s.name}?`,
+            answer: s.documentsIntro,
+            list: s.documents,
+          },
+        ]
+      : []),
     ...s.faqs.map((f) => ({ topic: "About", question: f.question, answer: f.answer })),
     {
       topic: "Getting started",

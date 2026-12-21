@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { aboutSchema } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -25,6 +27,7 @@ export const metadata: Metadata = {
   title: "About ARKCA Corporate Solutions | Regulatory Compliance Experts",
   description:
     "ARKCA Corporate Solutions helps organisations simplify regulatory processes, meet legal requirements and stay ahead of evolving regulations. Offices in Delhi, Mumbai, Kolkata and Guwahati.",
+  alternates: { canonical: "/about-arkca/" },
 };
 
 const pillarTone = {
@@ -50,11 +53,12 @@ function Eyebrow({ children, dark = false }: { children: string; dark?: boolean 
 }
 
 const h2 =
-  "font-display mt-5 text-balance text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] text-brand sm:text-4xl lg:text-[2.75rem]";
+  "font-display mt-5 text-balance text-[1.65rem] font-bold leading-[1.1] tracking-[-0.03em] text-brand sm:text-4xl lg:text-[2.75rem]";
 
 export default function AboutPage() {
   return (
     <main id="content" className="bg-canvas">
+      <JsonLd data={aboutSchema()} />
       {/* Hero */}
       <section aria-labelledby="about-hero-title" className="overflow-x-clip py-12 md:py-20">
         <Container>
@@ -79,7 +83,7 @@ export default function AboutPage() {
               <Eyebrow>About us</Eyebrow>
               <h1
                 id="about-hero-title"
-                className="font-display mt-5 text-balance text-[2.4rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.5rem]"
+                className="font-display mt-5 text-balance text-[1.95rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.5rem]"
               >
                 Compliance that helps your business{" "}
                 <span className="bg-[linear-gradient(transparent_62%,color-mix(in_srgb,var(--brand-accent)_55%,transparent)_62%)] [box-decoration-break:clone]">
@@ -92,14 +96,14 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={consultationHref}
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
                 >
                   Book a consultation
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="#offices"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
+                  className="inline-flex h-12 items-center justify-center rounded-[4px] border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
                 >
                   Find an office
                 </Link>
@@ -468,7 +472,7 @@ export default function AboutPage() {
               <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
                 <div className="max-w-2xl">
                   <Eyebrow dark>Let&apos;s talk</Eyebrow>
-                  <p className="font-display mt-5 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl">
+                  <p className="font-display mt-5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl">
                     Not sure what applies to your business?
                   </p>
                   <p className="mt-3 text-base leading-7 text-white/65">
@@ -477,7 +481,7 @@ export default function AboutPage() {
                 </div>
                 <Link
                   href={consultationHref}
-                  className="group inline-flex h-12 w-fit shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft"
+                  className="group inline-flex h-12 w-fit shrink-0 items-center justify-center gap-2 rounded-[4px] bg-accent px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft"
                 >
                   Book a consultation
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

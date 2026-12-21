@@ -269,7 +269,7 @@ export const liveStreams: Record<string, LiveStream> = {
   "packaging-and-sanitary-waste": packagingStream,
   "construction-and-demolition": cdStream,
   "plastic-waste": {
-    image: { src: "/images/epr/plastic-waste.jpeg", alt: "Plastic packaging waste collected for recycling" },
+    image: { src: "/images/epr/what_is_epr.jpg", alt: "Plastic packaging waste collected for recycling" },
     whatIsEpr: {
       heading: "What is EPR?",
       paragraphs: [

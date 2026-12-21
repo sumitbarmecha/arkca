@@ -337,7 +337,7 @@ function CtaBand() {
         </p>
         <a
           href={consultationHref}
-          className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold !text-brand no-underline shadow-[0_12px_28px_-12px_color-mix(in_srgb,var(--brand-accent)_60%,transparent)] transition-colors hover:bg-accent-soft"
+          className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-accent px-7 text-sm font-semibold !text-brand no-underline shadow-[0_12px_28px_-12px_color-mix(in_srgb,var(--brand-accent)_60%,transparent)] transition-colors hover:bg-accent-soft"
         >
           Book a Consultation
           <ArrowRight className="size-4" aria-hidden />

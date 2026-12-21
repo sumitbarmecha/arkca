@@ -1,9 +1,9 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 @import "../styles/tokens.css";
 
 @theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: "Satoshi", var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-inter), system-ui, sans-serif;
   /* Brand colours. Values live in styles/tokens.css so a re-brand is a one-file change. */
   --color-brand: var(--color-primary);
   --color-brand-deep: var(--color-primary-hover);
@@ -124,8 +124,25 @@ main {
   transform: none;
 }
 
+html[data-heading="forum"] { --font-heading: var(--font-forum); }
+html[data-heading="playfair"] { --font-heading: var(--font-playfair); }
+html[data-heading="cormorant"] { --font-heading: var(--font-cormorant); }
+html[data-heading="libre"] { --font-heading: var(--font-libre); }
+html[data-heading="source"] { --font-heading: var(--font-source); }
+html[data-heading="dm"] { --font-heading: var(--font-dm); }
+html[data-heading="fraunces"] { --font-heading: var(--font-fraunces); }
+html[data-heading="instrument"] { --font-heading: var(--font-instrument); }
+html[data-heading="satoshi"] { --font-heading: "Satoshi", var(--font-inter), system-ui, sans-serif; }
+
 .font-display {
   font-family: var(--font-display);
+}
+
+/* Single-weight Google fonts: stop the browser inventing a bold. */
+html[data-heading="forum"] .font-display,
+html[data-heading="dm"] .font-display,
+html[data-heading="instrument"] .font-display {
+  font-weight: 400;
 }
 
 /* Gentle idle float for decorative cards. Disabled by the reduced-motion rule below. */

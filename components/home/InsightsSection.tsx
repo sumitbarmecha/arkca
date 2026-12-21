@@ -27,7 +27,7 @@ export function InsightsSection() {
               </p>
               <h2
                 id="insights-title"
-                className="font-display mt-5 text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] text-brand sm:text-4xl lg:text-[2.75rem]"
+                className="font-display mt-5 text-[1.65rem] font-bold leading-[1.1] tracking-[-0.03em] text-brand sm:text-4xl lg:text-[2.75rem]"
               >
                 Stay ahead of every notice and deadline
               </h2>
@@ -39,7 +39,7 @@ export function InsightsSection() {
 
             <Link
               href="/blogs/"
-              className="inline-flex h-12 w-fit shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold !text-white no-underline transition-colors hover:bg-brand-deep"
+              className="inline-flex h-12 w-fit shrink-0 items-center justify-center gap-2 rounded-[4px] bg-brand px-6 text-sm font-semibold !text-white no-underline transition-colors hover:bg-brand-deep"
             >
               See all insights
               <ArrowRight className="size-4" aria-hidden />

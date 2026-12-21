@@ -60,3 +60,6 @@ const faqs: FaqEntry[] = [
 export function FaqSection() {
   return <FaqBlock items={faqs} />;
 }
+
+/** Exposed so the home page can emit matching FAQPage JSON-LD. */
+export const homeFaqs = faqs;

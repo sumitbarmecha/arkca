@@ -178,7 +178,7 @@ export function ServicesOverview() {
             </p>
             <h2
               id="services-title"
-              className="font-display mt-5 text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[3.25rem]"
+              className="font-display mt-5 text-[1.65rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[3.25rem]"
             >
               Comply, certify and grow.
               <br />
@@ -209,43 +209,9 @@ export function ServicesOverview() {
           </ArkSlider>
         </Reveal>
 
-        <Reveal delay={0.05} className="mt-10 md:mt-14">
-          {/* Highlighted call to action: solid light panel on the dark section */}
-          <div className="flex flex-col gap-6 rounded-[1.25rem] bg-accent p-6 text-brand shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] md:flex-row md:items-center md:justify-between md:px-10 md:py-9">
-            <div className="flex items-start gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand text-accent">
-                <HelpCircle className="size-6" strokeWidth={1.8} />
-              </span>
-              <div>
-                <p className="font-display text-xl font-bold tracking-[-0.02em] md:text-2xl">
-                  Not sure what applies to your business?
-                </p>
-                <p className="mt-1.5 max-w-lg text-sm leading-6 text-brand/75 md:text-[15px]">
-                  Tell us what you make, import or sell. We will map the registrations you need.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
-              <a
-                href={consultationHref}
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold !text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-[0_12px_28px_-10px_color-mix(in_srgb,var(--color-primary)_70%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              >
-                Book a consultation
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </a>
-              <Link
-                href="/service/epr/"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-brand/35 px-6 text-sm font-semibold text-brand transition-colors hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              >
-                Explore all services
-              </Link>
-            </div>
-          </div>
-        </Reveal>
+      
 
-        <p className="mt-5 text-center text-xs leading-5 text-white/40">
-          Dashboard previews are illustrative.
-        </p>
+       
       </Container>
     </section>
   );

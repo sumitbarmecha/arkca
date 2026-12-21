@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ssoSchema } from "@/lib/schema";
 import { ArrowRight, Check, KeyRound } from "lucide-react";
 import { CoverPhoto } from "@/components/blog/CoverPhoto";
 import { FaqBlock } from "@/components/home/FaqBlock";
@@ -12,6 +14,7 @@ import { sso, ssoFaqs } from "@/lib/sso";
 export function SsoPage() {
   return (
     <main id="content" className="bg-canvas">
+      <JsonLd data={ssoSchema()} />
       {/* Hero */}
       <section aria-labelledby="sso-title" className="py-12 md:py-20">
         <Container>
@@ -28,7 +31,7 @@ export function SsoPage() {
               <Eyebrow>EPR · Common portal</Eyebrow>
               <h1
                 id="sso-title"
-                className="font-display mt-5 text-balance text-[2.3rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
+                className="font-display mt-5 text-balance text-[1.8rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
               >
                 {sso.h1}
               </h1>
@@ -36,14 +39,14 @@ export function SsoPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={consultationHref}
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
                 >
                   Book a consultation
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="#sso-overview"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
+                  className="inline-flex h-12 items-center justify-center rounded-[4px] border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
                 >
                   What is SSO
                 </Link>

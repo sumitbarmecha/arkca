@@ -1,11 +1,18 @@
-﻿import Link from "next/link";
+import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { streamSchema } from "@/lib/schema";
 import { ArrowRight, Check } from "lucide-react";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { ArkSlider } from "@/components/ui/ArkSlider";
 import { CoverPhoto } from "@/components/blog/CoverPhoto";
 import { EndToEndSupport } from "@/components/service/EndToEndSupport";
 import { FaqBlock } from "@/components/home/FaqBlock";
 import { MenuIcon } from "@/components/layout/menuMeta";
-import { Breadcrumb, Eyebrow, sectionHeading } from "@/components/service/HubPage";
+import {
+  Breadcrumb,
+  Eyebrow,
+  sectionHeading,
+} from "@/components/service/HubPage";
 import { TaskPanel, TaskTiles } from "@/components/service/TaskNav";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -17,7 +24,13 @@ import { consultationHref } from "@/lib/navigation";
 import { streamFaqs } from "@/lib/service-faqs";
 import { cn } from "@/lib/utils";
 
-const typeTones = ["bg-mint-1", "bg-sky-1", "bg-lav-1", "bg-amber-1", "bg-peach-1"];
+const typeTones = [
+  "bg-mint-1",
+  "bg-sky-1",
+  "bg-lav-1",
+  "bg-amber-1",
+  "bg-peach-1",
+];
 
 export function EprStreamPage({ stream }: { stream: EprStream }) {
   const hub = getHub("epr");
@@ -28,6 +41,7 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
 
   return (
     <main id="content" className="bg-canvas">
+      <JsonLd data={streamSchema(stream)} />
       {/* Hero */}
       <section aria-labelledby="stream-title" className="py-12 md:py-20">
         <Container>
@@ -45,7 +59,7 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
               <Eyebrow>{`EPR Â· ${stream.name}`}</Eyebrow>
               <h1
                 id="stream-title"
-                className="font-display mt-5 text-balance text-[2.3rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
+                className="font-display mt-5 text-balance text-[1.8rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
               >
                 {stream.h1}
               </h1>
@@ -55,14 +69,14 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={consultationHref}
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
                 >
                   Book a consultation
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="#overview"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
+                  className="inline-flex h-12 items-center justify-center rounded-[4px] border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
                 >
                   What it involves
                 </Link>
@@ -75,8 +89,12 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                     ["Regulator", stream.authority],
                   ].map(([k, v]) => (
                     <div key={k}>
-                      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-5">{k}</dt>
-                      <dd className="mt-1 text-sm font-medium leading-5 text-ink-2">{v}</dd>
+                      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-5">
+                        {k}
+                      </dt>
+                      <dd className="mt-1 text-sm font-medium leading-5 text-ink-2">
+                        {v}
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -112,7 +130,9 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                         <dt className="text-xs font-medium uppercase tracking-[0.1em] text-white/50">
                           {k}
                         </dt>
-                        <dd className="mt-1 text-[15px] font-medium leading-6">{v}</dd>
+                        <dd className="mt-1 text-[15px] font-medium leading-6">
+                          {v}
+                        </dd>
                       </div>
                     ))}
                   </dl>
@@ -144,44 +164,58 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
       {live ? (
         <section aria-labelledby="epr-basics-title" className="py-14 md:py-20">
           <Container>
-            <div className={cn("grid items-center gap-10", live.image && "lg:grid-cols-2 lg:gap-16")}>
-            <Reveal>
-              <div className="max-w-3xl">
-                <Eyebrow>Understanding EPR</Eyebrow>
-                <h2 id="epr-basics-title" className={sectionHeading}>
-                  {live.whatIsEpr.heading}
-                </h2>
-                <div className="mt-6 space-y-4 text-base leading-8 text-ink-3">
-                  {live.whatIsEpr.paragraphs.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
-                {live.whatIsEpr.list ? (
-                  <>
-                    {live.whatIsEpr.listTitle ? (
-                      <p className="mt-6 text-sm font-semibold text-ink-2">{live.whatIsEpr.listTitle}</p>
-                    ) : null}
-                    <ul className="mt-3 space-y-2">
-                      {live.whatIsEpr.list.map((item) => (
-                        <li key={item} className="flex items-start gap-3 text-[15px] leading-6 text-ink-2">
-                          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-mint-1 text-brand">
-                            <Check className="size-3" strokeWidth={3} />
-                          </span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
-              </div>
-            </Reveal>
-            {live.image ? (
-              <Reveal delay={0.06}>
-                <div className="relative aspect-video overflow-hidden rounded-[1.75rem] border border-line-2 bg-soft shadow-[0_30px_60px_-36px_color-mix(in_srgb,var(--color-primary)_55%,transparent)]">
-                  <CoverPhoto image={live.image.src} alt={live.image.alt} sizes="(min-width: 1024px) 560px, 100vw" />
+            <div
+              className={cn(
+                "grid items-center gap-10",
+                live.image && "lg:grid-cols-2 lg:gap-16",
+              )}
+            >
+              <Reveal>
+                <div className="max-w-3xl">
+                  <Eyebrow>Understanding EPR</Eyebrow>
+                  <h2 id="epr-basics-title" className={sectionHeading}>
+                    {live.whatIsEpr.heading}
+                  </h2>
+                  <div className="mt-6 space-y-4 text-base leading-8 text-ink-3">
+                    {live.whatIsEpr.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                  {live.whatIsEpr.list ? (
+                    <>
+                      {live.whatIsEpr.listTitle ? (
+                        <p className="mt-6 text-sm font-semibold text-ink-2">
+                          {live.whatIsEpr.listTitle}
+                        </p>
+                      ) : null}
+                      <ul className="mt-3 space-y-2">
+                        {live.whatIsEpr.list.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-3 text-[15px] leading-6 text-ink-2"
+                          >
+                            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-mint-1 text-brand">
+                              <Check className="size-3" strokeWidth={3} />
+                            </span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : null}
                 </div>
               </Reveal>
-            ) : null}
+              {live.image ? (
+                <Reveal delay={0.06}>
+                  <div className="relative aspect-video overflow-hidden rounded-[1.75rem] border border-line-2 bg-soft shadow-[0_30px_60px_-36px_color-mix(in_srgb,var(--color-primary)_55%,transparent)]">
+                    <CoverPhoto
+                      image={live.image.src}
+                      alt={live.image.alt}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                    />
+                  </div>
+                </Reveal>
+              ) : null}
             </div>
           </Container>
         </section>
@@ -212,13 +246,26 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                   {live?.obligationsTitle ?? stream.whatIs.obligationsTitle}
                 </h3>
                 <ul className="mt-5 space-y-3.5">
-                  {(live?.obligations ?? stream.whatIs.obligations.map((o) => ({ label: "", text: o }))).map((o) => (
-                    <li key={o.label + o.text} className="flex items-start gap-3 text-[15px] leading-6 text-ink-2">
+                  {(
+                    live?.obligations ??
+                    stream.whatIs.obligations.map((o) => ({
+                      label: "",
+                      text: o,
+                    }))
+                  ).map((o) => (
+                    <li
+                      key={o.label + o.text}
+                      className="flex items-start gap-3 text-[15px] leading-6 text-ink-2"
+                    >
                       <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand text-accent">
                         <Check className="size-3" strokeWidth={3} />
                       </span>
                       <span>
-                        {o.label ? <strong className="font-semibold text-brand">{o.label}: </strong> : null}
+                        {o.label ? (
+                          <strong className="font-semibold text-brand">
+                            {o.label}:{" "}
+                          </strong>
+                        ) : null}
                         {o.text}
                       </span>
                     </li>
@@ -241,21 +288,29 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                   {stream.typesTitle}
                 </h2>
                 <p className="mt-4 text-[15px] leading-7 text-ink-4 md:text-base">
-                  Which category applies to you decides your registration and your targets.
+                  Which category applies to you decides your registration and
+                  your targets.
                 </p>
               </header>
             </Reveal>
             <ul
               className={cn(
                 "mt-10 grid gap-4 sm:grid-cols-2 md:mt-12",
-                stream.types.length >= 4 ? "xl:grid-cols-4" : stream.types.length === 3 ? "lg:grid-cols-3" : "",
+                stream.types.length >= 4
+                  ? "xl:grid-cols-4"
+                  : stream.types.length === 3
+                    ? "lg:grid-cols-3"
+                    : "",
               )}
             >
               {stream.types.map((t, i) => (
                 <li key={t.name}>
                   <Reveal delay={i * 0.03} className="h-full">
                     <article
-                      className={cn("flex h-full flex-col rounded-[1.5rem] p-6", typeTones[i % typeTones.length])}
+                      className={cn(
+                        "flex h-full flex-col rounded-[1.5rem] p-6",
+                        typeTones[i % typeTones.length],
+                      )}
                     >
                       <span className="font-display grid size-9 place-items-center rounded-lg bg-white text-sm font-bold text-brand shadow-[0_6px_14px_-8px_color-mix(in_srgb,var(--color-primary)_35%,transparent)]">
                         {i + 1}
@@ -263,7 +318,9 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                       <h3 className="font-display mt-4 text-lg font-bold leading-snug tracking-[-0.01em] text-brand">
                         {t.name}
                       </h3>
-                      <p className="mt-2 text-sm leading-6 text-ink-3">{t.text}</p>
+                      <p className="mt-2 text-sm leading-6 text-ink-3">
+                        {t.text}
+                      </p>
                     </article>
                   </Reveal>
                 </li>
@@ -292,7 +349,7 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                 </p>
                 <h2
                   id="process-title"
-                  className="font-display mt-5 text-balance text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.5rem]"
+                  className="font-display mt-5 text-balance text-[1.65rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.5rem]"
                 >
                   One team from first call to final filing
                 </h2>
@@ -306,8 +363,12 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                       <span className="font-display grid size-10 place-items-center rounded-xl bg-accent text-sm font-bold text-brand">
                         {i + 1}
                       </span>
-                      <h3 className="font-display mt-5 text-lg font-bold tracking-[-0.01em]">{s.title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-white/70">{s.text}</p>
+                      <h3 className="font-display mt-5 text-lg font-bold tracking-[-0.01em]">
+                        {s.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-white/70">
+                        {s.text}
+                      </p>
                     </div>
                   </Reveal>
                 </li>
@@ -319,7 +380,10 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
 
       {/* Why it is needed (live copy, streams without task pages) */}
       {live?.why ? (
-        <section aria-labelledby="why-title" className="border-t border-line bg-white py-16 md:py-24">
+        <section
+          aria-labelledby="why-title"
+          className="border-t border-line bg-white py-16 md:py-24"
+        >
           <Container>
             <Reveal>
               <header className="max-w-2xl">
@@ -337,8 +401,12 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                       <span className="grid size-9 place-items-center rounded-lg bg-mint-1 text-brand">
                         <Check className="size-4" strokeWidth={3} />
                       </span>
-                      <h3 className="font-display mt-4 text-lg font-bold tracking-[-0.01em] text-brand">{w.title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-ink-3">{w.text}</p>
+                      <h3 className="font-display mt-4 text-lg font-bold tracking-[-0.01em] text-brand">
+                        {w.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-ink-3">
+                        {w.text}
+                      </p>
                     </div>
                   </Reveal>
                 </li>
@@ -348,7 +416,13 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
         </section>
       ) : null}
       {/* End-to-end support (live copy) */}
-      {live?.services ? <EndToEndSupport stream={stream} services={live.services} /> : null}
+      {live?.services ? (
+        <EndToEndSupport
+          stream={stream}
+          services={live.services}
+          image={live.image?.src}
+        />
+      ) : null}
 
       {/* FAQ */}
       <FaqBlock
@@ -360,7 +434,13 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
 
       {/* Related reading */}
       {posts.length > 0 ? (
-        <section aria-labelledby="stream-posts-title" className={cn("bg-white py-16 md:py-24", posts.length < 2 && "lg:hidden")}>
+        <section
+          aria-labelledby="stream-posts-title"
+          className={cn(
+            "overflow-x-clip bg-white py-16 md:py-24",
+            posts.length < 2 && "lg:hidden",
+          )}
+        >
           <Container>
             <Reveal>
               <header className="max-w-2xl">
@@ -370,11 +450,18 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                 </h2>
               </header>
             </Reveal>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
-              {posts.map((p) => (
-                <BlogCard key={p.slug} post={p} />
-              ))}
-            </div>
+            <Reveal delay={0.05} className="mt-10 md:mt-12">
+              <ArkSlider
+                label="Related insights"
+                tone="light"
+                alwaysSlide
+                desktopColumns={3}
+              >
+                {posts.map((p) => (
+                  <BlogCard key={p.slug} post={p} />
+                ))}
+              </ArkSlider>
+            </Reveal>
           </Container>
         </section>
       ) : null}
@@ -406,9 +493,14 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
                     className="group flex items-center gap-3 rounded-2xl border border-line-2 bg-white p-4 no-underline transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_color-mix(in_srgb,var(--color-primary)_40%,transparent)]"
                   >
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-canvas text-brand transition-colors group-hover:bg-brand group-hover:text-accent">
-                      <MenuIcon href={`/service/epr/${s.slug}/`} className="size-5" />
+                      <MenuIcon
+                        href={`/service/epr/${s.slug}/`}
+                        className="size-5"
+                      />
                     </span>
-                    <span className="flex-1 text-[15px] font-semibold text-brand">{s.name}</span>
+                    <span className="flex-1 text-[15px] font-semibold text-brand">
+                      {s.name}
+                    </span>
                     <ArrowRight className="size-4 text-ink-5 transition-transform group-hover:translate-x-1 group-hover:text-brand" />
                   </Link>
                 </li>
@@ -420,11 +512,3 @@ export function EprStreamPage({ stream }: { stream: EprStream }) {
     </main>
   );
 }
-
-
-
-
-
-
-
-

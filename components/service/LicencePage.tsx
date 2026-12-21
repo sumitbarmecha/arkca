@@ -1,17 +1,25 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { licenceSchema } from "@/lib/schema";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import { CoverPhoto } from "@/components/blog/CoverPhoto";
-import { FaqBlock } from "@/components/home/FaqBlock";
+import { FaqSimple } from "@/components/home/FaqSimple";
 import { Breadcrumb, Eyebrow, sectionHeading } from "@/components/service/HubPage";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { licenceBase, licenceFaqs, type LicenceService } from "@/lib/licences";
+import { groupInfo, licenceFaqs, type LicenceService } from "@/lib/licences";
 import { consultationHref } from "@/lib/navigation";
 
 /** Template for every licence / certification service page. Data lives in lib/licences.ts. */
 export function LicencePage({ service: s }: { service: LicenceService }) {
+  /** Photos are optional: add public/images/licences/<slug>.jpg and it shows up. */
+  const group = groupInfo(s.group);
+  const hasPhoto = existsSync(path.join(process.cwd(), "public", s.image.src));
   return (
     <main id="content" className="bg-canvas">
+      <JsonLd data={licenceSchema(s)} />
       {/* Hero */}
       <section aria-labelledby="lic-title" className="py-12 md:py-20">
         <Container>
@@ -19,16 +27,16 @@ export function LicencePage({ service: s }: { service: LicenceService }) {
             trail={[
               { label: "Home", href: "/" },
               { label: "Services", href: "/service/" },
-              { label: "Licences & Certifications", href: `${licenceBase}/` },
+              { label: group.label, href: `${group.base}/` },
               { label: s.name },
             ]}
           />
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
             <Reveal>
-              <Eyebrow>{`Licences · ${s.name}`}</Eyebrow>
+              <Eyebrow>{`${group.eyebrow} · ${s.name}`}</Eyebrow>
               <h1
                 id="lic-title"
-                className="font-display mt-5 text-balance text-[2.3rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
+                className="font-display mt-5 text-balance text-[1.8rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
               >
                 {s.h1}
               </h1>
@@ -36,14 +44,14 @@ export function LicencePage({ service: s }: { service: LicenceService }) {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={consultationHref}
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
                 >
                   Book a consultation
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="#lic-overview"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
+                  className="inline-flex h-12 items-center justify-center rounded-[4px] border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
                 >
                   {`What is ${s.name}`}
                 </Link>
@@ -95,7 +103,26 @@ export function LicencePage({ service: s }: { service: LicenceService }) {
             </Reveal>
             <Reveal delay={0.06}>
               <div className="relative aspect-video overflow-hidden rounded-[1.75rem] border border-line-2 bg-soft shadow-[0_30px_60px_-36px_color-mix(in_srgb,var(--color-primary)_55%,transparent)]">
-                <CoverPhoto image={s.image.src} alt={s.image.alt} sizes="(min-width: 1024px) 560px, 100vw" />
+                {hasPhoto ? (
+                  <CoverPhoto image={s.image.src} alt={s.image.alt} sizes="(min-width: 1024px) 560px, 100vw" />
+                ) : (
+                  <div
+                    role="img"
+                    aria-label={s.image.alt}
+                    className="relative grid size-full place-items-center overflow-hidden bg-brand text-white"
+                  >
+                    <div aria-hidden className="absolute -left-10 -top-10 size-56 rounded-full bg-accent/25 blur-3xl" />
+                    <div aria-hidden className="absolute -bottom-12 -right-8 size-64 rounded-full bg-white/10 blur-3xl" />
+                    <div className="relative flex flex-col items-center gap-4 px-6 text-center">
+                      <span className="grid size-16 place-items-center rounded-2xl bg-accent text-brand">
+                        <BadgeCheck className="size-8" aria-hidden />
+                      </span>
+                      <span className="font-display text-balance text-2xl font-bold tracking-[-0.02em] sm:text-4xl">
+                        {s.name}
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
             </Reveal>
           </div>
@@ -130,13 +157,11 @@ export function LicencePage({ service: s }: { service: LicenceService }) {
           </ul>
         </Container>
       </section>
-
-      <FaqBlock
+      <FaqSimple
         id="lic-faq"
-        title={`${s.name}: common questions`}
-        intro={`Search or filter the answers about ${s.name}, or talk to the team.`}
+        title="Frequently Asked Questions"
+        intro={`Still have questions about ${s.name}? Talk to the team and we will help.`}
         items={licenceFaqs(s)}
-      />
-    </main>
+      />    </main>
   );
 }

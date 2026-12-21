@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { articleGraph } from "@/lib/schema";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
@@ -28,7 +30,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return { title: `${post.title} | ARKCA Corporate`, description: post.excerpt };
+  return {
+    title: `${post.title} | ARKCA Corporate`,
+    description: post.excerpt,
+    alternates: { canonical: postHref(post) },
+    openGraph: { type: "article", title: post.title, description: post.excerpt, url: postHref(post), images: [post.remoteImage ?? post.image] },
+  };
 }
 
 /** Slug an h2 heading for anchor links */
@@ -185,21 +192,10 @@ export default async function BlogPostPage({ params }: Props) {
   const { ids, entries: tocEntries } = buildHeadings(post);
   const sidebarRelated = relatedPosts(post, 3);
   const mins = readingTime(post.blocks);
-  const faqJsonLd =
-    post.faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: post.faqs.map((f) => ({
-            "@type": "Question",
-            name: f.question,
-            acceptedAnswer: { "@type": "Answer", text: f.answer },
-          })),
-        }
-      : null;
 
   return (
     <main id="content" className="bg-canvas">
+      <JsonLd data={articleGraph(post)} />
 
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <div className="bg-brand pb-0 pt-10 md:pt-14">
@@ -226,7 +222,7 @@ export default async function BlogPostPage({ params }: Props) {
                   {mins} min read
                 </span>
               </div>
-              <h1 id="article-title" className="font-display mt-5 scroll-mt-28 text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.4rem] lg:text-[2.6rem] xl:text-[2.8rem]">
+              <h1 id="article-title" className="font-display mt-5 scroll-mt-28 text-[1.65rem] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.4rem] lg:text-[2.6rem] xl:text-[2.8rem]">
                 {post.title}
               </h1>
               <p className="mt-4 max-w-xl text-base leading-7 text-white/65 md:text-[1.0625rem]">
@@ -272,12 +268,6 @@ export default async function BlogPostPage({ params }: Props) {
                 <div className="mt-6">
                   <FaqAccordion items={post.faqs} />
                 </div>
-                {faqJsonLd && (
-                  <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-                  />
-                )}
               </section>
             )}
 
@@ -302,7 +292,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
                 <a
                   href={consultationHref}
-                  className="relative inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft"
+                  className="relative inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[4px] bg-accent px-6 text-sm font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft"
                 >
                   Book a consultation
                   <ArrowRight className="size-4" aria-hidden />
@@ -338,7 +328,7 @@ export default async function BlogPostPage({ params }: Props) {
                   </p>
                   <a
                     href={consultationHref}
-                    className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-full bg-brand px-5 text-[0.8125rem] font-semibold text-white no-underline transition-colors hover:bg-brand-deep"
+                    className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-[4px] bg-brand px-5 text-[0.8125rem] font-semibold text-white no-underline transition-colors hover:bg-brand-deep"
                   >
                     Book a consultation
                   </a>

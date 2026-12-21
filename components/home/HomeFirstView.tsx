@@ -39,7 +39,7 @@ export function HomeFirstView() {
     <section className="flex min-h-[calc(100svh-var(--header-height))] flex-col bg-white">
       <Container className="flex flex-1 flex-col items-center justify-center px-0 pb-8 pt-10 text-center md:pb-10 md:pt-14">
         <motion.h1
-          className="font-display max-w-4xl text-[2.25rem] font-bold leading-[1.08] tracking-[-0.03em] text-brand sm:text-5xl lg:text-[3.75rem] lg:leading-[1.05] lg:tracking-[-0.035em]"
+          className="font-display max-w-4xl text-[1.85rem] font-bold leading-[1.08] tracking-[-0.03em] text-brand sm:text-5xl lg:text-[3.75rem] lg:leading-[1.05] lg:tracking-[-0.035em]"
           {...fadeUp(0.05)}
         >
           Regulatory compliance, handled with clarity.

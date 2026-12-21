@@ -1,8 +1,15 @@
-﻿import Link from "next/link";
+import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { taskSchema } from "@/lib/schema";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { ArkSlider } from "@/components/ui/ArkSlider";
 import { FaqBlock } from "@/components/home/FaqBlock";
-import { Breadcrumb, Eyebrow, sectionHeading } from "@/components/service/HubPage";
+import {
+  Breadcrumb,
+  Eyebrow,
+  sectionHeading,
+} from "@/components/service/HubPage";
 import { TaskTiles, taskIcons } from "@/components/service/TaskNav";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -18,24 +25,37 @@ import { cn } from "@/lib/utils";
  * legal-issues|surrender}/. The same layout is reused so each page feels familiar, and the
  * stream name and the stream's own one-line description fill in the specifics.
  */
-export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey }) {
+export function EprTaskPage({
+  stream,
+  task,
+}: {
+  stream: EprStream;
+  task: TaskKey;
+}) {
   const c = taskContent[task];
   const Icon = taskIcons[task];
   const index = taskMeta.findIndex((t) => t.key === task);
-  const posts = blogPosts.filter((p) => stream.posts?.includes(p.slug)).slice(0, 3);
+  const posts = blogPosts
+    .filter((p) => stream.posts?.includes(p.slug))
+    .slice(0, 3);
   const streamHref = `/service/epr/${stream.slug}/`;
   const live = liveTask(stream.slug, task);
   const title = live?.heading ?? `EPR for ${stream.name}: ${c.label}`;
   const showDocs = !live && task === "registration" && stream.documents?.length;
   const steps = live?.how ?? c.steps;
-  const stepsTitle = live?.howTitle ?? `How ${c.label.toLowerCase()} works with ARKCA`;
+  const stepsTitle =
+    live?.howTitle ?? `How ${c.label.toLowerCase()} works with ARKCA`;
   const prev = index > 0 ? taskMeta[index - 1] : undefined;
   const next = index < taskMeta.length - 1 ? taskMeta[index + 1] : undefined;
 
   return (
     <main id="content" className="bg-canvas">
-      {/* Hero */}
-      <section aria-labelledby="task-title" className="pb-10 pt-12 md:pb-14 md:pt-16">
+      <JsonLd data={taskSchema(stream, task)} />
+      {/* Hero */}0
+      <section
+        aria-labelledby="task-title"
+        className="pb-10 pt-12 md:pb-14 md:pt-16"
+      >
         <Container>
           <Breadcrumb
             trail={[
@@ -48,10 +68,10 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
             <Reveal>
-              <Eyebrow>{`${stream.name} Â· ${c.label}`}</Eyebrow>
+              <Eyebrow>{`${stream.name} · ${c.label}`}</Eyebrow>
               <h1
                 id="task-title"
-                className="font-display mt-5 text-balance text-[2.3rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
+                className="font-display mt-5 text-balance text-[1.8rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
               >
                 {title}
               </h1>
@@ -64,14 +84,14 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={consultationHref}
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
                 >
                   {c.cta}
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="#how"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
+                  className="inline-flex h-12 items-center justify-center rounded-[4px] border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
                 >
                   How it works
                 </Link>
@@ -97,7 +117,10 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
                 </p>
                 <ul className="relative mt-4 space-y-3">
                   {c.forWho.map((w) => (
-                    <li key={w} className="flex items-start gap-3 text-[15px] leading-6 text-white/85">
+                    <li
+                      key={w}
+                      className="flex items-start gap-3 text-[15px] leading-6 text-white/85"
+                    >
                       <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-brand">
                         <Check className="size-3" strokeWidth={3} />
                       </span>
@@ -107,12 +130,20 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
                 </ul>
                 <dl className="relative mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-5">
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45">Regulator</dt>
-                    <dd className="mt-1 text-sm font-medium leading-5">{stream.authority}</dd>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45">
+                      Regulator
+                    </dt>
+                    <dd className="mt-1 text-sm font-medium leading-5">
+                      {stream.authority}
+                    </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45">Governed by</dt>
-                    <dd className="mt-1 text-sm font-medium leading-5">{stream.rules}</dd>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45">
+                      Governed by
+                    </dt>
+                    <dd className="mt-1 text-sm font-medium leading-5">
+                      {stream.rules}
+                    </dd>
                   </div>
                 </dl>
               </div>
@@ -161,11 +192,18 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
               <Reveal>
                 <div className="mb-14 rounded-[2rem] border border-line-2 bg-white p-6 shadow-[0_14px_30px_-24px_color-mix(in_srgb,var(--color-primary)_35%,transparent)] sm:p-10">
                   <h2 className={sectionHeading}>{live.lead.title}</h2>
-                  <p className="font-display mt-3 text-xl font-semibold text-ink-3">{live.lead.sub}</p>
-                  <p className="mt-4 max-w-3xl text-[15px] leading-7 text-ink-3 md:text-base">{live.lead.text}</p>
+                  <p className="font-display mt-3 text-xl font-semibold text-ink-3">
+                    {live.lead.sub}
+                  </p>
+                  <p className="mt-4 max-w-3xl text-[15px] leading-7 text-ink-3 md:text-base">
+                    {live.lead.text}
+                  </p>
                   <ul className="mt-4 space-y-2">
                     {live.lead.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-3 text-[15px] leading-6 text-ink-2">
+                      <li
+                        key={b}
+                        className="flex items-start gap-3 text-[15px] leading-6 text-ink-2"
+                      >
                         <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-mint-1 text-brand">
                           <Check className="size-3" strokeWidth={3} />
                         </span>
@@ -197,8 +235,12 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
                       <span className="grid size-9 place-items-center rounded-lg bg-mint-1 text-brand">
                         <Check className="size-4" strokeWidth={3} />
                       </span>
-                      <h3 className="font-display mt-4 text-lg font-bold tracking-[-0.01em] text-brand">{w.title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-ink-3">{w.text}</p>
+                      <h3 className="font-display mt-4 text-lg font-bold tracking-[-0.01em] text-brand">
+                        {w.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-ink-3">
+                        {w.text}
+                      </p>
                     </div>
                   </Reveal>
                 </li>
@@ -210,35 +252,37 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
 
       {/* What it covers */}
       {!live ? (
-      <section aria-labelledby="covers-title" className="py-16 md:py-24">
-        <Container>
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <Reveal>
-              <Eyebrow>Scope</Eyebrow>
-              <h2 id="covers-title" className={sectionHeading}>
-                {c.coversTitle}
-              </h2>
-              <p className="mt-4 max-w-md text-[15px] leading-7 text-ink-4 md:text-base">
-                {`How we handle ${c.label.toLowerCase()} for ${stream.name.toLowerCase()} EPR, from the first look at your case to the final record.`}
-              </p>
-            </Reveal>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {c.covers.map((item, i) => (
-                <li key={item}>
-                  <Reveal delay={i * 0.04} className="h-full">
-                    <div className="flex h-full items-start gap-4 rounded-2xl border border-line-2 bg-white p-5 shadow-[0_14px_30px_-24px_color-mix(in_srgb,var(--color-primary)_35%,transparent)]">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint-1 text-brand">
-                        <Check className="size-4" strokeWidth={3} />
-                      </span>
-                      <p className="text-[15px] leading-6 text-ink-2">{item}</p>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </section>
+        <section aria-labelledby="covers-title" className="py-16 md:py-24">
+          <Container>
+            <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+              <Reveal>
+                <Eyebrow>Scope</Eyebrow>
+                <h2 id="covers-title" className={sectionHeading}>
+                  {c.coversTitle}
+                </h2>
+                <p className="mt-4 max-w-md text-[15px] leading-7 text-ink-4 md:text-base">
+                  {`How we handle ${c.label.toLowerCase()} for ${stream.name.toLowerCase()} EPR, from the first look at your case to the final record.`}
+                </p>
+              </Reveal>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {c.covers.map((item, i) => (
+                  <li key={item}>
+                    <Reveal delay={i * 0.04} className="h-full">
+                      <div className="flex h-full items-start gap-4 rounded-2xl border border-line-2 bg-white p-5 shadow-[0_14px_30px_-24px_color-mix(in_srgb,var(--color-primary)_35%,transparent)]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mint-1 text-brand">
+                          <Check className="size-4" strokeWidth={3} />
+                        </span>
+                        <p className="text-[15px] leading-6 text-ink-2">
+                          {item}
+                        </p>
+                      </div>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Container>
+        </section>
       ) : null}
 
       {/* Process */}
@@ -260,7 +304,7 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
               </p>
               <h2
                 id="how-title"
-                className="font-display mt-5 text-balance text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.5rem]"
+                className="font-display mt-5 text-balance text-[1.65rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.5rem]"
               >
                 {stepsTitle}
               </h2>
@@ -279,8 +323,12 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
                     <span className="font-display grid size-10 place-items-center rounded-xl bg-accent text-sm font-bold text-brand">
                       {i + 1}
                     </span>
-                    <h3 className="font-display mt-5 text-lg font-bold tracking-[-0.01em]">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-white/70">{s.text}</p>
+                    <h3 className="font-display mt-5 text-lg font-bold tracking-[-0.01em]">
+                      {s.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-white/70">
+                      {s.text}
+                    </p>
                   </div>
                 </Reveal>
               </li>
@@ -300,7 +348,9 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
                   {live.helpTitle}
                 </h2>
                 {live.helpIntro ? (
-                  <p className="mt-4 text-[15px] leading-7 text-ink-4 md:text-base">{live.helpIntro}</p>
+                  <p className="mt-4 text-[15px] leading-7 text-ink-4 md:text-base">
+                    {live.helpIntro}
+                  </p>
                 ) : null}
               </header>
             </Reveal>
@@ -309,11 +359,15 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
                 <li key={h.title}>
                   <Reveal delay={(i % 3) * 0.05} className="h-full">
                     <div className="h-full rounded-2xl border border-line-2 bg-white p-6 shadow-[0_14px_30px_-24px_color-mix(in_srgb,var(--color-primary)_35%,transparent)]">
-                      <span className="font-display text-3xl font-bold tabular-nums text-brand/30">
+                      <span className="font-display text-2xl font-bold tabular-nums text-brand/30">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="font-display mt-3 text-lg font-bold tracking-[-0.01em] text-brand">{h.title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-ink-3">{h.text}</p>
+                      <h3 className="font-display mt-3 text-lg font-bold tracking-[-0.01em] text-brand">
+                        {h.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-ink-3">
+                        {h.text}
+                      </p>
                     </div>
                   </Reveal>
                 </li>
@@ -334,7 +388,8 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
                   What you may need to prepare
                 </h2>
                 <p className="mt-4 text-[15px] leading-7 text-ink-4 md:text-base">
-                  These are generally required. You get a checklist for your own case before anything is filed.
+                  These are generally required. You get a checklist for your own
+                  case before anything is filed.
                 </p>
               </Reveal>
               <Reveal delay={0.05}>
@@ -358,7 +413,10 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
       ) : null}
 
       {/* Other steps */}
-      <section aria-label="Other EPR steps" className="border-y border-line bg-white py-14 md:py-20">
+      <section
+        aria-label="Other EPR steps"
+        className="border-y border-line bg-white py-14 md:py-20"
+      >
         <Container>
           <TaskTiles
             stream={stream}
@@ -368,18 +426,27 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
           />
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm font-semibold">
             {prev ? (
-              <Link href={taskHref(stream, prev.key)} className="inline-flex items-center gap-2 text-brand no-underline hover:underline">
+              <Link
+                href={taskHref(stream, prev.key)}
+                className="inline-flex items-center gap-2 text-brand no-underline hover:underline"
+              >
                 <ArrowLeft className="size-4" aria-hidden />
                 {prev.label}
               </Link>
             ) : (
-              <Link href={streamHref} className="inline-flex items-center gap-2 text-brand no-underline hover:underline">
+              <Link
+                href={streamHref}
+                className="inline-flex items-center gap-2 text-brand no-underline hover:underline"
+              >
                 <ArrowLeft className="size-4" aria-hidden />
                 {`${stream.name} overview`}
               </Link>
             )}
             {next ? (
-              <Link href={taskHref(stream, next.key)} className="inline-flex items-center gap-2 text-brand no-underline hover:underline">
+              <Link
+                href={taskHref(stream, next.key)}
+                className="inline-flex items-center gap-2 text-brand no-underline hover:underline"
+              >
                 {next.label}
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
@@ -398,7 +465,13 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
 
       {/* Related reading */}
       {posts.length > 0 ? (
-        <section aria-labelledby="task-posts-title" className={cn("bg-white py-16 md:py-24", posts.length < 2 && "lg:hidden")}>
+        <section
+          aria-labelledby="task-posts-title"
+          className={cn(
+            "overflow-x-clip bg-white py-16 md:py-24",
+            posts.length < 2 && "lg:hidden",
+          )}
+        >
           <Container>
             <Reveal>
               <header className="max-w-2xl">
@@ -408,15 +481,21 @@ export function EprTaskPage({ stream, task }: { stream: EprStream; task: TaskKey
                 </h2>
               </header>
             </Reveal>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
-              {posts.map((p) => (
-                <BlogCard key={p.slug} post={p} />
-              ))}
-            </div>
+            <Reveal delay={0.05} className="mt-10 md:mt-12">
+              <ArkSlider
+                label="Related insights"
+                tone="light"
+                alwaysSlide
+                desktopColumns={3}
+              >
+                {posts.map((p) => (
+                  <BlogCard key={p.slug} post={p} />
+                ))}
+              </ArkSlider>
+            </Reveal>
           </Container>
         </section>
       ) : null}
     </main>
   );
 }
-

@@ -1,7 +1,10 @@
-﻿import Link from "next/link";
+import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { hubSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { ArkSlider } from "@/components/ui/ArkSlider";
 import { FaqBlock } from "@/components/home/FaqBlock";
 import { MenuIcon, descFor, slugOf } from "@/components/layout/menuMeta";
 import { Container } from "@/components/ui/Container";
@@ -28,9 +31,13 @@ export function Eyebrow({ children }: { children: string }) {
 }
 
 export const sectionHeading =
-  "font-display mt-5 text-balance text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] text-brand sm:text-4xl lg:text-[2.5rem]";
+  "font-display mt-5 text-balance text-[1.65rem] font-bold leading-[1.1] tracking-[-0.03em] text-brand sm:text-4xl lg:text-[2.5rem]";
 
-export function Breadcrumb({ trail }: { trail: { label: string; href?: string }[] }) {
+export function Breadcrumb({
+  trail,
+}: {
+  trail: { label: string; href?: string }[];
+}) {
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-ink-4">
       <ol className="flex flex-wrap items-center gap-1.5">
@@ -65,6 +72,7 @@ export function HubPage({ hub }: { hub: Hub }) {
 
   return (
     <main id="content" className="bg-canvas">
+      <JsonLd data={hubSchema(hub)} />
       {/* Hero */}
       <section aria-labelledby="hub-title" className="py-12 md:py-20">
         <Container>
@@ -81,7 +89,7 @@ export function HubPage({ hub }: { hub: Hub }) {
               <Eyebrow>{hub.name}</Eyebrow>
               <h1
                 id="hub-title"
-                className="font-display mt-5 text-balance text-[2.3rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
+                className="font-display mt-5 text-balance text-[1.8rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
               >
                 {hub.h1}
               </h1>
@@ -89,7 +97,10 @@ export function HubPage({ hub }: { hub: Hub }) {
                 {hub.lead}
               </p>
 
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Who this is for">
+              <ul
+                className="mt-6 flex flex-wrap gap-2"
+                aria-label="Who this is for"
+              >
                 {hub.audience.map((a) => (
                   <li
                     key={a}
@@ -103,14 +114,14 @@ export function HubPage({ hub }: { hub: Hub }) {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={consultationHref}
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-brand px-7 text-[15px] font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
                 >
                   Book a consultation
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="#services"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
+                  className="inline-flex h-12 items-center justify-center rounded-[4px] border border-line-2 bg-white px-7 text-[15px] font-semibold !text-brand no-underline transition-colors hover:bg-soft"
                 >
                   Browse {total} services
                 </Link>
@@ -185,7 +196,8 @@ export function HubPage({ hub }: { hub: Hub }) {
                   <h3 className="font-display text-lg font-bold tracking-[-0.01em] text-brand lg:sticky lg:top-28">
                     {g.title}
                     <span className="mt-1 block text-sm font-medium tracking-normal text-ink-4">
-                      {g.links.length} {g.links.length === 1 ? "service" : "services"}
+                      {g.links.length}{" "}
+                      {g.links.length === 1 ? "service" : "services"}
                     </span>
                   </h3>
                 </div>
@@ -215,11 +227,13 @@ export function HubPage({ hub }: { hub: Hub }) {
                             </Link>
                           </h4>
                           {desc ? (
-                            <p className="mt-1.5 text-sm leading-6 text-ink-4">{desc}</p>
+                            <p className="mt-1.5 text-sm leading-6 text-ink-4">
+                              {desc}
+                            </p>
                           ) : null}
                           {hasTasks ? (
                             <p className="mt-4 border-t border-line-2 pt-3 text-xs leading-5 text-ink-4">
-                              {eprTaskNames.join(" Â· ")}
+                              {eprTaskNames.join(" · ")}
                             </p>
                           ) : null}
                         </article>
@@ -242,11 +256,13 @@ export function HubPage({ hub }: { hub: Hub }) {
                 <h3 className="font-display text-2xl font-bold tracking-[-0.02em]">
                   {hub.notSure.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-7 text-white/70">{hub.notSure.text}</p>
+                <p className="mt-2 text-[15px] leading-7 text-white/70">
+                  {hub.notSure.text}
+                </p>
               </div>
               <Link
                 href={consultationHref}
-                className="group relative mt-6 inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft md:mt-0"
+                className="group relative mt-6 inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[4px] bg-accent px-7 text-sm font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft md:mt-0"
               >
                 Book a consultation
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -270,7 +286,9 @@ export function HubPage({ hub }: { hub: Hub }) {
           <ol
             className={
               "mt-10 grid gap-4 md:mt-12 " +
-              (hub.steps.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4")
+              (hub.steps.length === 3
+                ? "md:grid-cols-3"
+                : "sm:grid-cols-2 lg:grid-cols-4")
             }
           >
             {hub.steps.map((s, i) => (
@@ -283,7 +301,9 @@ export function HubPage({ hub }: { hub: Hub }) {
                     <h3 className="font-display mt-5 text-lg font-bold tracking-[-0.01em] text-brand">
                       {s.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-ink-4">{s.text}</p>
+                    <p className="mt-2 text-sm leading-6 text-ink-4">
+                      {s.text}
+                    </p>
                   </div>
                 </Reveal>
               </li>
@@ -304,7 +324,10 @@ export function HubPage({ hub }: { hub: Hub }) {
       {posts.length > 0 ? (
         <section
           aria-labelledby="hub-insights-title"
-          className={cn("border-t border-line bg-white py-16 md:py-24", posts.length < 2 && "lg:hidden")}
+          className={cn(
+            "overflow-x-clip border-t border-line bg-white py-16 md:py-24",
+            posts.length < 2 && "lg:hidden",
+          )}
         >
           <Container>
             <Reveal>
@@ -324,11 +347,18 @@ export function HubPage({ hub }: { hub: Hub }) {
                 </Link>
               </header>
             </Reveal>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
-              {posts.map((p) => (
-                <BlogCard key={p.slug} post={p} />
-              ))}
-            </div>
+            <Reveal delay={0.05} className="mt-10 md:mt-12">
+              <ArkSlider
+                label="Related insights"
+                tone="light"
+                alwaysSlide
+                desktopColumns={3}
+              >
+                {posts.map((p) => (
+                  <BlogCard key={p.slug} post={p} />
+                ))}
+              </ArkSlider>
+            </Reveal>
           </Container>
         </section>
       ) : null}
@@ -357,4 +387,3 @@ export function HubPage({ hub }: { hub: Hub }) {
     </main>
   );
 }
-

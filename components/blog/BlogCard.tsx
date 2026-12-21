@@ -9,9 +9,9 @@ export function BlogCard({ post }: { post: BlogPost }) {
       <BlogCover post={post} className="aspect-[16/10] w-full rounded-xl" />
 
       <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
-        <span className="w-fit rounded-md bg-brand px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
+        {/* <span className="w-fit rounded-md bg-brand px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
           {post.category}
-        </span>
+        </span> */}
 
         <h3 className="font-display mt-3 text-[1.05rem] font-bold leading-snug tracking-[-0.02em] text-brand">
           <Link
@@ -24,13 +24,13 @@ export function BlogCard({ post }: { post: BlogPost }) {
         <p className="mt-2 line-clamp-3 text-sm leading-6 text-ink-4">{post.excerpt}</p>
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-          <div>
+          {/* <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-5">Topic</p>
             <p className="mt-0.5 text-sm font-semibold text-brand">{post.category}</p>
-          </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-xs font-bold text-white transition-colors group-hover:bg-brand-deep">
+          </div> */}
+          <span className="inline-flex shrink-0 items-center gap-1.5 border-b border-brand pb-0.5 text-[13px] font-semibold text-brand">
             Read article
-            <ArrowRight className="size-3.5" aria-hidden />
+            <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
           </span>
         </div>
       </div>

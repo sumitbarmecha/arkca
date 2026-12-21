@@ -55,18 +55,21 @@ function isDesktop() {
  * underline (NavIndicator) glides between items. Mobile keeps a simple tinted row.
  */
 const navLinkClass =
-  "relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2 text-[13px] font-medium text-ink-3 no-underline transition-colors duration-200 hover:text-brand max-[1439px]:hover:bg-soft-2 min-[1440px]:h-[4.5rem] min-[1440px]:rounded-none min-[1440px]:px-2.5";
+  "relative inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2 text-[14px] font-medium text-[#0b0f0e] no-underline transition-colors duration-200 max-[1439px]:hover:bg-soft-2 min-[1440px]:h-[4.5rem] min-[1440px]:rounded-none min-[1440px]:px-2.5";
 
 const navItemClass =
   "group/item relative shrink-0 min-[1440px]:flex min-[1440px]:h-[4.5rem] min-[1440px]:items-center";
 
 /** One shared element: it slides to whichever item is hovered, open, or current. */
-function NavIndicator({ reduce }: { reduce: boolean | null }) {
+function NavIndicator({ reduce, trail }: { reduce: boolean | null; trail?: boolean }) {
   return (
     <motion.span
       layoutId="nav-indicator"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-2.5 bottom-0 hidden h-[2px] rounded-full bg-brand min-[1440px]:block"
+      className={cn(
+        "pointer-events-none absolute bottom-[1.4rem] left-2.5 hidden h-px bg-[#0b0f0e] min-[1440px]:block",
+        trail ? "right-[1.6rem]" : "right-2.5",
+      )}
       transition={
         reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 42, mass: 0.7 }
       }
@@ -191,7 +194,7 @@ export function SiteHeader() {
         Skip to content
       </a>
       <Container className="relative flex min-h-[4.5rem] items-center gap-4">
-        <Link href="/" className="logo-link shrink-0 transition-opacity hover:opacity-80" aria-label="ARKCA Corporate, home">
+        <Link href="/" className="logo-link shrink-0 transition-opacity hover:opacity-80 min-[1440px]:flex-1" aria-label="ARKCA Corporate, home">
           <Image
             src={asset("/brand/logo.webp")}
             alt=""
@@ -224,7 +227,7 @@ export function SiteHeader() {
             mobileOpen ? "is-open" : "",
             "max-[1439px]:fixed max-[1439px]:inset-x-0 max-[1439px]:bottom-0 max-[1439px]:top-[4.5rem] max-[1439px]:overflow-y-auto max-[1439px]:bg-white max-[1439px]:px-5 max-[1439px]:pb-8 max-[1439px]:pt-4",
             !mobileOpen && "max-[1439px]:hidden",
-            "min-[1440px]:ml-auto min-[1440px]:flex min-[1440px]:min-w-0 min-[1440px]:items-center min-[1440px]:gap-1",
+            "min-[1440px]:flex min-[1440px]:min-w-0 min-[1440px]:items-center min-[1440px]:justify-center",
           )}
           aria-label="Primary"
         >
@@ -238,13 +241,13 @@ export function SiteHeader() {
                 return (
                   <li
                     key={item.id}
-                    className={navItemClass}
+                    className={cn(navItemClass, item.id === "contact" && "min-[1440px]:hidden")}
                     onMouseEnter={() => setHovered(item.id)}
                     onMouseLeave={() => setHovered(null)}
                   >
                     <Link
                       href={item.href}
-                      className={cn(navLinkClass, current && "text-brand max-[1439px]:bg-soft-2")}
+                      className={cn(navLinkClass, current && "max-[1439px]:bg-soft-2")}
                       aria-current={current ? "page" : undefined}
                       onClick={closeMenus}
                       onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(item.id)}
@@ -275,7 +278,7 @@ export function SiteHeader() {
                       href={item.href}
                       className={cn(
                         navLinkClass,
-                        (current || expanded) && "text-brand max-[1439px]:bg-soft-2",
+                        (current || expanded) && "max-[1439px]:bg-soft-2",
                       )}
                       aria-current={current ? "page" : undefined}
                       onClick={closeMenus}
@@ -285,8 +288,8 @@ export function SiteHeader() {
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex size-9 items-center justify-center rounded-lg text-ink-5 transition-colors hover:text-brand max-[1439px]:hover:bg-soft-2 min-[1440px]:-ml-1.5 min-[1440px]:size-7 min-[1440px]:rounded-none",
-                        expanded && "text-brand max-[1439px]:bg-soft-2",
+                        "inline-flex size-9 items-center justify-center rounded-lg text-[#0b0f0e] transition-colors max-[1439px]:hover:bg-soft-2 min-[1440px]:-ml-1.5 min-[1440px]:size-7 min-[1440px]:rounded-none",
+                        expanded && "max-[1439px]:bg-soft-2",
                       )}
                       aria-expanded={expanded}
                       aria-controls={`${item.id}-menu`}
@@ -301,7 +304,7 @@ export function SiteHeader() {
                       <Chevron open={expanded} />
                     </button>
                   </div>
-                  {indicatorId === item.id ? <NavIndicator reduce={reduce} /> : null}
+                  {indicatorId === item.id ? <NavIndicator reduce={reduce} trail /> : null}
                   <div
                     id={`${item.id}-menu`}
                     className="submenu submenu--mobile min-[1440px]:hidden"
@@ -319,13 +322,20 @@ export function SiteHeader() {
           </Button>
         </nav>
 
-        <Button
-          asChild
-          size="lg"
-          className="hidden shrink-0 rounded-xl px-4 text-[13px] transition-transform duration-200 hover:-translate-y-0.5 min-[1440px]:inline-flex"
-        >
-          <a href={consultationHref}>Book a Consultation</a>
-        </Button>
+        <div className="hidden shrink-0 items-center justify-end gap-2 min-[1440px]:flex min-[1440px]:flex-1">
+          <Link
+            href="/contact-us/"
+            className="inline-flex h-10 items-center rounded-[4px] border border-[#0b0f0e] bg-white px-4 text-[14px] font-semibold !text-[#0b0f0e] no-underline transition-colors hover:bg-soft"
+          >
+            Contact
+          </Link>
+          <a
+            href={consultationHref}
+            className="inline-flex h-10 items-center rounded-[4px] bg-brand px-4 text-[14px] font-semibold !text-white no-underline transition-colors hover:bg-brand-deep"
+          >
+            Book a Consultation
+          </a>
+        </div>
       </Container>
 
       {activeItem && !mobileOpen ? (

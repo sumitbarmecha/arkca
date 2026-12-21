@@ -7,3 +7,7 @@ out
 .env.*
 arkcacor_newsite_db.sql
 tsconfig.tsbuildinfo
+
+.dev.vars
+.open-next
+.wrangler

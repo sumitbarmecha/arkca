@@ -136,13 +136,13 @@ export function TestimonialsSection({ id = "testimonials" }: { id?: string }) {
               </p>
               <h2
                 id={`${id}-title`}
-                className="font-display mt-5 text-balance text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]"
+                className="font-display mt-5 text-balance text-[1.65rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]"
               >
                 Trusted by clients. Valued by the team.
               </h2>
-              <p className="mt-4 text-[15px] leading-7 text-white/70 md:text-base">
+              {/* <p className="mt-4 text-[15px] leading-7 text-white/70 md:text-base">
                 What people say about working with ARKCA Corporate Solutions, as posted on Google.
-              </p>
+              </p> */}
             </div>
 
             <div className="flex w-fit items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4">

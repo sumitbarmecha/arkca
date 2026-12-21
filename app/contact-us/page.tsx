@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { contactSchema } from "@/lib/schema";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarCheck, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -42,6 +44,7 @@ const channels = [
 export default function ContactPage() {
   return (
     <main id="content" className="bg-canvas">
+      <JsonLd data={contactSchema()} />
       {/* Hero */}
       <section aria-labelledby="contact-title" className="pb-10 pt-12 md:pb-14 md:pt-16">
         <Container>
@@ -51,7 +54,7 @@ export default function ContactPage() {
               <Eyebrow>Contact us</Eyebrow>
               <h1
                 id="contact-title"
-                className="font-display mt-5 text-balance text-[2.3rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.5rem]"
+                className="font-display mt-5 text-balance text-[1.8rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.5rem]"
               >
                 Let&apos;s talk about what your business needs
               </h1>
@@ -217,7 +220,7 @@ export default function ContactPage() {
               </div>
               <Link
                 href={consultationHref}
-                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft"
+                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-accent px-7 text-sm font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft"
               >
                 Book a consultation
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />

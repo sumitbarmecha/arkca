@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { servicesIndexSchema } from "@/lib/schema";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Breadcrumb } from "@/components/service/HubPage";
@@ -20,6 +22,7 @@ const tones = ["bg-mint-1", "bg-lav-1", "bg-sky-1", "bg-peach-1", "bg-amber-1"];
 export default function ServicesPage() {
   return (
     <main id="content" className="bg-canvas">
+      <JsonLd data={servicesIndexSchema()} />
       <section aria-labelledby="services-title" className="py-12 md:py-20">
         <Container>
           <Breadcrumb trail={[{ label: "Home", href: "/" }, { label: "Services" }]} />
@@ -31,7 +34,7 @@ export default function ServicesPage() {
             </p>
             <h1
               id="services-title"
-              className="font-display mt-5 text-balance text-[2.3rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
+              className="font-display mt-5 text-balance text-[1.8rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:text-[3.25rem]"
             >
               Regulatory services for every compliance path
             </h1>
@@ -106,7 +109,7 @@ export default function ServicesPage() {
               </div>
               <Link
                 href={consultationHref}
-                className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft"
+                className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[4px] bg-accent px-7 text-sm font-semibold !text-brand no-underline transition-colors hover:bg-accent-soft"
               >
                 Book a consultation
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

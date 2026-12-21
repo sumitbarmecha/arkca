@@ -89,13 +89,13 @@ export function HowItWorks() {
           {/* Intro, sticky on desktop so the story stays in view while steps scroll */}
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Reveal>
-              <p className="inline-flex items-center gap-2 rounded-full border border-line-2 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">
+              {/* <p className="inline-flex items-center gap-2 rounded-full border border-line-2 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-3">
                 <span className="size-1.5 rounded-full bg-mid shadow-[0_0_0_4px_color-mix(in_srgb,var(--c-mid)_18%,transparent)]" />
                 How it works
-              </p>
+              </p> */}
               <h2
                 id="how-title"
-                className="font-display mt-5 text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] text-brand sm:text-4xl lg:text-[2.9rem]"
+                className="font-display mt-5 text-[1.65rem] font-bold leading-[1.1] tracking-[-0.03em] text-brand sm:text-4xl lg:text-[2.9rem]"
               >
                 One Partner. Every Compliance Path Covered
               </h2>
@@ -105,7 +105,7 @@ export function HowItWorks() {
                 call to the final filing and beyond.
               </p>
 
-              <ul className="mt-6 space-y-3">
+              {/* <ul className="mt-6 space-y-3">
                 {promises.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-6 text-ink-2">
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand text-accent">
@@ -114,21 +114,22 @@ export function HowItWorks() {
                     {item}
                   </li>
                 ))}
-              </ul>
+              </ul> */}
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={consultationHref}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold !text-white no-underline shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--color-primary)_60%,transparent)] transition-colors hover:bg-brand-deep"
+                  className="group inline-flex items-center gap-2 self-start border-b border-brand pb-0.5 text-sm font-semibold !text-brand no-underline min-[1440px]:hidden"
                 >
                   Book a consultation
-                  <ArrowRight className="size-4" />
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href="/service/epr/"
-                  className="hidden h-12 items-center justify-center rounded-full border sm:inline-flex border-line-2 bg-white px-6 text-sm font-semibold !text-brand no-underline transition-colors hover:bg-soft"
+                  className="group hidden items-center gap-2 self-start border-b border-brand pb-0.5 text-sm font-semibold !text-brand no-underline sm:inline-flex"
                 >
                   Explore EPR services
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             </Reveal>
@@ -141,20 +142,8 @@ export function HowItWorks() {
                 <Reveal delay={i * 0.04}>
                   <article className="grid gap-6 rounded-[1.5rem] border border-line-2 bg-white p-5 shadow-[0_14px_36px_-24px_color-mix(in_srgb,var(--color-primary)_35%,transparent)] sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:items-center md:gap-7">
                     <div>
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={cn(
-                            "grid size-10 place-items-center rounded-xl",
-                            step.tone.badge,
-                          )}
-                        >
-                          <step.icon className="size-5" strokeWidth={1.8} aria-hidden />
-                        </span>
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-5">
-                          Step {i + 1} of {steps.length}
-                        </span>
-                      </div>
-                      <h3 className="font-display mt-4 text-xl font-bold tracking-[-0.02em] text-brand md:text-[1.4rem]">
+                      {/* Step badge and icon removed for a calmer card (step.icon / step.tone.badge kept in data). */}
+                      <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-brand md:text-[1.4rem]">
                         {step.title}
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-ink-4 md:text-[15px] md:leading-7">
@@ -179,7 +168,7 @@ export function HowItWorks() {
         </div>
 
         {/* Who it is for: closes the story and leads into the rest of the page */}
-        <Reveal className="mt-10 md:mt-14">
+        {/* <Reveal className="mt-10 md:mt-14">
           <div className="flex flex-col gap-5 rounded-[1.5rem] bg-brand p-6 text-white md:flex-row md:items-center md:justify-between md:gap-8 md:p-8">
             <div className="md:max-w-sm">
               <h3 className="font-display text-xl font-bold tracking-[-0.02em] md:text-2xl">
@@ -201,11 +190,11 @@ export function HowItWorks() {
               ))}
             </ul>
           </div>
-        </Reveal>
+        </Reveal> */}
 
-        <p className="mt-5 text-center text-xs text-ink-5 md:text-left">
+        {/* <p className="mt-5 text-center text-xs text-ink-5 md:text-left">
           Panels above are illustrative examples, not live data.
-        </p>
+        </p> */}
       </Container>
     </section>
   );

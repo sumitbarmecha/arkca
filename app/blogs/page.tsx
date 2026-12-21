@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { insightsIndexSchema } from "@/lib/schema";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BlogCard } from "@/components/blog/BlogCard";
@@ -10,6 +12,7 @@ export const metadata: Metadata = {
   title: "Insights | ARKCA Corporate",
   description:
     "Plain-language updates on EPR, imports and registrations from ARKCA Corporate.",
+  alternates: { canonical: "/blogs/" },
 };
 
 type Props = { searchParams: Promise<{ category?: string }> };
@@ -26,6 +29,7 @@ export default async function BlogsPage({ searchParams }: Props) {
 
   return (
     <main id="content" className="bg-canvas">
+      <JsonLd data={insightsIndexSchema()} />
       <section className="py-12 md:py-16">
         <Container>
           <header className="max-w-2xl">
@@ -33,7 +37,7 @@ export default async function BlogsPage({ searchParams }: Props) {
               <span className="size-1.5 rounded-full bg-mid shadow-[0_0_0_4px_color-mix(in_srgb,var(--c-mid)_18%,transparent)]" />
               Insights
             </p>
-            <h1 className="font-display mt-5 text-[2.2rem] font-bold leading-[1.08] tracking-[-0.03em] text-brand sm:text-5xl">
+            <h1 className="font-display mt-5 text-[1.75rem] font-bold leading-[1.08] tracking-[-0.03em] text-brand sm:text-5xl">
               Stay ahead of every notice and deadline
             </h1>
             <p className="mt-4 text-base leading-7 text-ink-4">
@@ -56,7 +60,7 @@ export default async function BlogsPage({ searchParams }: Props) {
                 <p className="mt-4 max-w-xl text-base leading-7 text-ink-4">{featured.excerpt}</p>
                 <Link
                   href={postHref(featured)}
-                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-bold !text-white no-underline transition-colors hover:bg-brand-deep"
+                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-[4px] bg-brand px-4 text-sm font-bold !text-white no-underline transition-colors hover:bg-brand-deep"
                 >
                   Read article
                   <ArrowRight className="size-4" aria-hidden />

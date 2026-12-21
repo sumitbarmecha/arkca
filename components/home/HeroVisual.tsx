@@ -43,7 +43,7 @@ export function HeroVisual() {
     <MotionConfig reducedMotion="user">
     <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
       {/* Backdrop panel: swap for a photo any time */}
-      <div className="rounded-[1.75rem] bg-line-2 p-4 pb-10 pt-14 sm:rounded-[2rem] sm:p-8 sm:pb-12 sm:pt-16">
+      <div className="rounded-[1.75rem] bg-line-2 p-3 sm:rounded-[2rem] sm:p-8 sm:pb-12 sm:pt-16">
         <motion.div
           className="rounded-2xl border border-white/80 bg-white p-4 shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--color-primary)_35%,transparent)] sm:p-5"
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -187,7 +187,7 @@ function Float({
   return (
     <motion.div
       className={cn(
-        "absolute flex items-center gap-2.5 rounded-xl border border-line bg-white py-2 pl-2 pr-3.5 shadow-[0_16px_36px_-14px_color-mix(in_srgb,var(--color-primary)_30%,transparent)]",
+        "absolute hidden items-center gap-2.5 sm:flex rounded-xl border border-line bg-white py-2 pl-2 pr-3.5 shadow-[0_16px_36px_-14px_color-mix(in_srgb,var(--color-primary)_30%,transparent)]",
         className,
       )}
       initial={{ opacity: 0, y: 12 }}

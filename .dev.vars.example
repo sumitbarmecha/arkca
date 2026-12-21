@@ -1,0 +1,7 @@
+# Local secrets (copy to .dev.vars for `wrangler`/`next dev`). Never commit real values.
+# Cloudflare Turnstile test keys (always pass): site 1x00000000000000000000AA / secret 1x0000000000000000000000000000000AA
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+RESEND_API_KEY=
+NOTIFY_TO=certificate@arkcacorporate.com
+NOTIFY_FROM=ARKCA Website <noreply@arkcacorporate.com>
