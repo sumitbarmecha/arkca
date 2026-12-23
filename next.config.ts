@@ -2,8 +2,10 @@ import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import { legacyRedirects } from "./lib/redirects";
 
-// Needs Node >= 22 (wrangler). Only runs under `next dev`; builds are unaffected.
-if (process.env.NODE_ENV === "development") initOpenNextCloudflareForDev();
+// Needs Node >= 22 (wrangler). Skip on GitHub Pages static export and production builds.
+if (process.env.NODE_ENV === "development" && process.env.GITHUB_PAGES !== "true") {
+  initOpenNextCloudflareForDev();
+}
 
 const isGithubPages = process.env.GITHUB_PAGES === "true";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

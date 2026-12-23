@@ -25,7 +25,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Drop server-only routes (static export cannot build them)
-        run: rm -rf app/api app/admin
+        run: rm -rf app/api app/admin app/llms.txt app/llms-full.txt
       - name: Build static site
         env:
           GITHUB_PAGES: "true"
