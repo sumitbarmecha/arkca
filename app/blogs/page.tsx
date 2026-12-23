@@ -18,7 +18,9 @@ export const metadata: Metadata = {
 type Props = { searchParams: Promise<{ category?: string }> };
 
 export default async function BlogsPage({ searchParams }: Props) {
-  const { category: requested } = await searchParams;
+  // Static export (GitHub Pages) cannot read searchParams. Category tabs still work on Cloudflare.
+  const requested =
+    process.env.GITHUB_PAGES === "true" ? undefined : (await searchParams).category;
   // Only categories that have posts become tabs; unknown ?category= values fall back to All.
   const categories = blogCategories(blogPosts);
   const tabs = [{ name: "All", count: blogPosts.length }, ...categories];

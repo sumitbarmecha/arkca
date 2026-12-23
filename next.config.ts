@@ -4,11 +4,6 @@ import { legacyRedirects } from "./lib/redirects";
 const isGithubPages = process.env.GITHUB_PAGES === "true";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-if (!isGithubPages && process.env.NODE_ENV === "development") {
-  const { initOpenNextCloudflareForDev } = await import("@opennextjs/cloudflare");
-  initOpenNextCloudflareForDev();
-}
-
 const remotePatterns = [
   { protocol: "https" as const, hostname: "arkcacorporate.com", pathname: "/wp-content/uploads/**" },
 ];
@@ -26,7 +21,6 @@ const nextConfig: NextConfig = {
         basePath,
         images: { unoptimized: true, remotePatterns },
         typescript: { ignoreBuildErrors: true },
-        eslint: { ignoreDuringBuilds: true },
       }
     : {
         images: { remotePatterns },
