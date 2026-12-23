@@ -5,6 +5,13 @@ import { legacyRedirects } from "./lib/redirects";
 // Needs Node >= 22 (wrangler). Only runs under `next dev`; builds are unaffected.
 if (process.env.NODE_ENV === "development") initOpenNextCloudflareForDev();
 
+const isGithubPages = process.env.GITHUB_PAGES === "true";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+const remotePatterns = [
+  { protocol: "https" as const, hostname: "arkcacorporate.com", pathname: "/wp-content/uploads/**" },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
@@ -12,12 +19,14 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: "arkcacorporate.com", pathname: "/wp-content/uploads/**" }],
-  },
-  async redirects() {
-    return legacyRedirects;
-  },
+  images: isGithubPages ? { unoptimized: true, remotePatterns } : { remotePatterns },
+  ...(isGithubPages
+    ? { output: "export" as const, basePath }
+    : {
+        async redirects() {
+          return legacyRedirects;
+        },
+      }),
 };
 
 export default nextConfig;
