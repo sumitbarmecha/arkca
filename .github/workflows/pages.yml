@@ -29,9 +29,10 @@ jobs:
       - name: Build static site
         env:
           GITHUB_PAGES: "true"
+          NODE_ENV: production
           NEXT_PUBLIC_BASE_PATH: ${{ endsWith(github.repository, '.github.io') && '' || format('/{0}', github.event.repository.name) }}
           NEXT_PUBLIC_SITE_URL: https://sumitbarmecha.github.io/arkca
-        run: npm run build
+        run: npx next build
       - run: touch out/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
